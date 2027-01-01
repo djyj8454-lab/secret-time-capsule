@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>비밀의 타임캡슐</title>
+  <style>
+    :root {
+      --bg-top: #11162e;
+      --bg-mid: #202a54;
+      --bg-bottom: #38467a;
+      --card-bg: rgba(255, 255, 255, 0.11);
+      --card-border: rgba(255, 255, 255, 0.22);
+      --text-main: #f8faff;
+      --text-sub: #c8d2f0;
+      --accent: #ffd97d;
+      --accent-dark: #473200;
+      --paper: #fffaf0;
+      --paper-text: #2a241d;
+      --paper-sub: #6b5f50;
+      --shadow: 0 16px 38px rgba(8, 11, 28, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
+      overflow-x: hidden;
+    }
+
+    /* 밤하늘 별 + 눈송이 레이어 */
+    .sky-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      opacity: 0.7;
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.9); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-12px) translateX(0); opacity: 0.9; }
+      50% { transform: translateY(50vh) translateX(14px); }
+      100% { transform: translateY(105vh) translateX(-10px); opacity: 0.25; }
+    }
+
+    /* 꽃가루 캔버스 */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px calc(38px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .ghost-btn {
+      min-height: 38px;
+      padding: 0 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #eef3ff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ghost-btn:active { transform: scale(0.96); }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 20px 18px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 26px 18px 24px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffe8a3;
+      background: rgba(255, 217, 125, 0.15);
+      border: 1px solid rgba(255, 217, 125, 0.35);
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: clamp(32px, 8vw, 44px);
+      font-weight: 400;
+      margin: 4px 0 8px;
+      letter-spacing: -0.02em;
+      text-shadow: 0 4px 18px rgba(255, 217, 125, 0.28);
+    }
+    .hero p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-sub);
+    }
+
+    .jar-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 14px 0 6px;
+    }
+    .jar-wrap {
+      position: relative;
+      width: 192px;
+      height: 182px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .jar-wrap:active { transform: scale(0.95); }
+    .jar-wrap.shake { animation: shake 0.45s ease; }
+    @keyframes shake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-5deg); }
+      40% { transform: rotate(5deg); }
+      60% { transform: rotate(-4deg); }
+      80% { transform: rotate(3deg); }
+    }
+    .jar-count {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+    }
+    .jar-count strong { color: #fff; }
+
+    button {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 16px;
+      min-height: 48px;
+      padding: 0 18px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #ffe294 0%, #ffc857 100%);
+      color: var(--accent-dark);
+      box-shadow: 0 8px 22px rgba(255, 200, 87, 0.34);
+    }
+    .btn-secondary {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-row .btn-primary { flex: 1; min-width: 150px; }
+    .btn-row .btn-secondary { flex: 0 0 auto; width: auto; }
+    .stack-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      margin: 0;
+    }
+    .cap-list { display: flex; flex-direction: column; gap: 10px; }
+    .cap-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(14, 20, 44, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      cursor: pointer;
+    }
+    .cap-item:active { transform: scale(0.98); }
+    .cap-item-title { font-weight: 800; font-size: 16px; margin-bottom: 3px; }
+    .cap-item-meta { font-size: 12.5px; color: var(--text-sub); }
+    .cap-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 99px;
+      background: rgba(255, 217, 125, 0.2);
+      color: #ffe8a3;
+      white-space: nowrap;
+    }
+    .cap-badge.open {
+      background: rgba(114, 232, 174, 0.22);
+      color: #b4ffda;
+    }
+
+    .cap-header { text-align: center; margin-bottom: 14px; }
+    .cap-header h1 {
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: clamp(26px, 6.5vw, 35px);
+      font-weight: 400;
+      margin: 2px 0 8px;
+    }
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cap-code-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 12.5px;
+      color: #ffe8a3;
+      background: rgba(14, 20, 44, 0.48);
+      border: 1px solid rgba(255, 217, 125, 0.35);
+      padding: 5px 11px;
+      border-radius: 99px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .pin-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      color: #d6e4ff;
+      background: rgba(116, 152, 255, 0.2);
+      border: 1px solid rgba(116, 152, 255, 0.4);
+      padding: 5px 10px;
+      border-radius: 99px;
+    }
+
+    .countdown-label {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+    .countdown-label strong { color: var(--accent); }
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .timer-box {
+      background: rgba(14, 20, 44, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+    .timer-num {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: clamp(22px, 6vw, 30px);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .timer-unit { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
+    .status-open {
+      text-align: center;
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 22px;
+      color: var(--accent);
+      padding: 10px 0 4px;
+    }
+    .preview-banner {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 217, 125, 0.18);
+      border: 1px solid rgba(255, 217, 125, 0.45);
+      color: #fff1c2;
+      font-size: 12.5px;
+      text-align: center;
+      display: none;
+    }
+    .preview-banner.show { display: block; }
+
+    .letter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .env-card {
+      border-radius: 18px;
+      padding: 14px 12px;
+      text-align: left;
+      color: #2b241d;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 18px rgba(10, 14, 34, 0.24);
+      cursor: pointer;
+    }
+    .env-card:active { transform: scale(0.96); }
+    .env-card.shake { animation: shake 0.4s ease; }
+    .env-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 18px;
+    }
+    .env-lock {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.12);
+      color: #2b241d;
+      padding: 3px 7px;
+      border-radius: 99px;
+    }
+    .env-lock.open {
+      background: rgba(45, 134, 89, 0.2);
+      color: #144d30;
+    }
+    .env-from { font-weight: 800; font-size: 15px; margin-top: 8px; word-break: keep-all; }
+    .env-date {
+      font-size: 12px;
+      opacity: 0.72;
+      margin-top: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 22px 12px;
+      color: var(--text-sub);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .hint-box {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+      background: rgba(14, 20, 44, 0.34);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    .hint-box strong { color: #fff; }
+    .io-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .io-row button, .io-row label.io-btn {
+      flex: 1;
+      min-width: 130px;
+      min-height: 40px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* 모달 */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 12, 28, 0.74);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20;
+    }
+    .overlay.show { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--paper);
+      color: var(--paper-text);
+      border-radius: 26px;
+      padding: 22px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+    .modal h3 {
+      font-family: Jua, Pretendard, sans-serif;
+      font-size: 23px;
+      font-weight: 400;
+      margin: 0 0 12px;
+    }
+    .modal p.info {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #4b4136;
+      margin: 0 0 10px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--paper-sub);
+      margin-bottom: 6px;
+    }
+    .field input[type="text"],
+    .field input[type="password"],
+    .field input[type="date"],
+    .field textarea {
+      width: 100%;
+      border: 1.5px solid #dfd3bf;
+      border-radius: 14px;
+      background: #fff;
+      color: var(--paper-text);
+      font-family: inherit;
+      font-size: 15px;
+      padding: 12px 13px;
+      outline: none;
+    }
+    .field input:focus, .field textarea:focus { border-color: #7c89d9; }
+    .field textarea { min-height: 128px; resize: vertical; line-height: 1.55; }
+
+    .picker-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .color-dot {
+      width: 44px; height: 44px; min-height: 44px; padding: 0;
+      border-radius: 50%; border: 3px solid transparent;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+    }
+    .color-dot.active { border-color: #2b241d; transform: scale(1.06); }
+    .mood-btn {
+      min-width: 44px; min-height: 44px; padding: 0;
+      border-radius: 14px; background: #f2eadc; font-size: 20px;
+      border: 2px solid transparent;
+    }
+    .mood-btn.active { background: #ffe8a3; border-color: #c99200; }
+
+    .letter-paper {
+      background: #fffdf7;
+      border: 1.5px dashed #d8c8ad;
+      border-radius: 18px;
+      padding: 16px;
+      margin: 12px 0 12px;
+    }
+    .letter-body {
+      font-family: Gaegu, Pretendard, sans-serif;
+      font-size: 21px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+      color: #2d251b;
+    }
+    .letter-meta {
+      font-size: 13px;
+      color: var(--paper-sub);
+      margin-top: 12px;
+      text-align: right;
+    }
+    .heart-bar {
+      display: flex;
+      justify-content: center;
+      margin: 8px 0 12px;
+    }
+    .heart-btn {
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 99px;
+      background: #ffe9ef;
+      color: #b52b4f;
+      border: 1px solid #f7bccd;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .heart-btn.liked {
+      background: #ff5c84;
+      color: #fff;
+      border-color: #ff5c84;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .modal-actions button { width: auto; flex: 1; }
+    .btn-cancel { background: #ece3d5; color: #4f4335; }
+    .btn-danger { background: #ffe3e3; color: #9e2a2b; flex: 0 0 auto !important; padding: 0 16px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(24px);
+      background: rgba(15, 21, 44, 0.94);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 11px 18px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(200, 210, 240, 0.65);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="sky-layer" id="stars"></div>
+  <div class="sky-layer" id="snowLayer"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="wrap">
+    <!-- ========== 화면 1: 홈 ========== -->
+    <div id="homeView">
+      <div class="topbar">
+        <span style="font-size:13px;color:var(--text-sub);font-weight:600;">🔒 비밀의 타임캡슐 v2</span>
+        <div class="top-actions">
+          <button class="ghost-btn" id="snowToggleBtn">❄️ 눈</button>
+          <button class="ghost-btn" id="guideBtn">? 안내</button>
+        </div>
+      </div>
+
+      <section class="panel hero">
+        <div class="hero-badge">v2 업그레이드 · 눈 내리는 타임캡슐</div>
+        <h1>비밀의 타임캡슐</h1>
+        <p>정한 날까지 꽁꽁 봉인해 두고,<br>그날 꽃가루와 함께 마음을 열어 보세요.</p>
+
+        <div class="jar-stage">
+          <div class="jar-wrap" id="heroJar" title="흔들어 보기">
+            <svg viewBox="0 0 200 190" width="186" height="176" aria-label="타임캡슐 유리병">
+              <defs>
+                <linearGradient id="glassGrad1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+                  <stop offset="50%" stop-color="#b9d6ff" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.26" />
+                </linearGradient>
+                <linearGradient id="lidGrad1" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#e3a841" />
+                  <stop offset="50%" stop-color="#ffe08a" />
+                  <stop offset="100%" stop-color="#cf922e" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="100" cy="176" rx="58" ry="8" fill="rgba(0,0,0,0.28)" />
+              <path d="M58 46 Q50 56 44 76 L44 148 Q44 170 68 170 L132 170 Q156 170 156 148 L156 76 Q150 56 142 46 Z"
+                    fill="url(#glassGrad1)" stroke="rgba(255,255,255,0.62)" stroke-width="2.5" />
+              <rect x="54" y="138" width="24" height="16" rx="3" fill="#cde8ff" transform="rotate(-10 66 146)" />
+              <rect x="82" y="140" width="24" height="16" rx="3" fill="#ffd6e4" transform="rotate(8 94 148)" />
+              <rect x="112" y="137" width="24" height="16" rx="3" fill="#fff0b3" transform="rotate(-6 124 145)" />
+              <rect x="66" y="118" width="24" height="16" rx="3" fill="#c9f5e1" transform="rotate(11 78 126)" />
+              <rect x="98" y="116" width="24" height="16" rx="3" fill="#e1d5ff" transform="rotate(-8 110 124)" />
+              <path d="M58 78 Q55 104 56 138" stroke="rgba(255,255,255,0.48)" stroke-width="4" stroke-linecap="round" fill="none" />
+              <rect x="65" y="42" width="70" height="8" rx="4" fill="#d96b7e" />
+              <rect x="62" y="18" width="76" height="24" rx="8" fill="url(#lidGrad1)" stroke="#fff3c7" stroke-width="1.5" />
+              <rect x="74" y="10" width="52" height="10" rx="5" fill="#f7ca59" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="stack-btns">
+          <button class="btn-primary" id="openCreateBtn">🔒 내 타임캡슐 만들기</button>
+          <button class="btn-secondary" id="openCodeBtn">🔑 코드로 캡슐 찾기</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>만든 타임캡슐</h2>
+          <span id="capsuleTotalText" style="font-size:13px;color:var(--text-sub);">0개</span>
+        </div>
+        <div id="capsuleList"></div>
+        <div class="io-row">
+          <button type="button" id="exportAllBtn">📦 전체 백업 저장</button>
+          <label class="io-btn" for="importFileInput">📥 백업 불러오기</label>
+          <input id="importFileInput" type="file" accept=".json,application/json" style="display:none;" />
+        </div>
+        <div class="hint-box">
+          <strong>v2 새로워진 점:</strong> ❄️ 눈 내리는 밤하늘 · 🔐 4자리 비밀번호 잠금 · 🎆 열릴 때 꽃가루 · ❤️ 하트 리액션 · 📦 파일로 백업·전달!<br>
+          <span style="opacity:0.85;">※ 실시간 온라인(피클 없는 친구와 한곳에 모으기)은 무료 웹 호스팅 + Firebase·Supabase 저장소를 연결하는 다음 단계에서 가능해요.</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== 화면 2: 타임캡슐 내부 ========== -->
+    <div id="capsuleView" style="display:none;">
+      <div class="topbar">
+        <button class="ghost-btn" id="backHomeBtn">← 처음으로</button>
+        <div class="top-actions">
+          <button class="ghost-btn" id="snowToggleBtn2">❄️</button>
+          <button class="ghost-btn" id="capSettingsBtn">⚙️ 설정</button>
+        </div>
+      </div>
+
+      <div class="cap-header">
+        <h1 id="capsuleTitle">타임캡슐</h1>
+        <div class="pill-row">
+          <div class="cap-code-pill" id="capCodeText">코드: ------</div>
+          <div class="pin-pill" id="capPinBadge" style="display:none;">🔐 비밀번호 잠금</div>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="countdown-label" id="countdownLabel"></div>
+        <div id="timerArea" class="timer-grid">
+          <div class="timer-box"><div class="timer-num" id="dDays">0</div><div class="timer-unit">일</div></div>
+          <div class="timer-box"><div class="timer-num" id="dHours">00</div><div class="timer-unit">시간</div></div>
+          <div class="timer-box"><div class="timer-num" id="dMins">00</div><div class="timer-unit">분</div></div>
+          <div class="timer-box"><div class="timer-num" id="dSecs">00</div><div class="timer-unit">초</div></div>
+        </div>
+        <div id="openBanner" class="status-open" style="display:none;">🎉 타임캡슐이 열렸어요!</div>
+        <div id="previewBanner" class="preview-banner">미리보기 모드가 켜져 있어요 (테스트용으로 편지를 열어 볼 수 있어요)</div>
+
+        <div class="jar-stage">
+          <div class="jar-wrap" id="jarWrap" title="타임캡슐 눌러 보기">
+            <svg viewBox="0 0 200 190" width="190" height="180" aria-label="타임캡슐 유리병">
+              <defs>
+                <linearGradient id="glassGrad2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+                  <stop offset="50%" stop-color="#b9d6ff" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.26" />
+                </linearGradient>
+                <linearGradient id="lidGrad2" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#e3a841" />
+                  <stop offset="50%" stop-color="#ffe08a" />
+                  <stop offset="100%" stop-color="#cf922e" />
+                </linearGradient>
+              </defs>
+              <ellipse cx="100" cy="176" rx="58" ry="8" fill="rgba(0,0,0,0.28)" />
+              <path d="M58 46 Q50 56 44 76 L44 148 Q44 170 68 170 L132 170 Q156 170 156 148 L156 76 Q150 56 142 46 Z"
+                    fill="url(#glassGrad2)" stroke="rgba(255,255,255,0.62)" stroke-width="2.5" />
+              <g id="jarLetters"></g>
+              <path d="M58 78 Q55 104 56 138" stroke="rgba(255,255,255,0.48)" stroke-width="4" stroke-linecap="round" fill="none" />
+              <circle cx="64" cy="64" r="3" fill="rgba(255,255,255,0.55)" />
+              <rect x="65" y="42" width="70" height="8" rx="4" fill="#d96b7e" />
+              <rect x="62" y="18" width="76" height="24" rx="8" fill="url(#lidGrad2)" stroke="#fff3c7" stroke-width="1.5" />
+              <rect x="74" y="10" width="52" height="10" rx="5" fill="#f7ca59" />
+            </svg>
+          </div>
+          <div class="jar-count">지금 담긴 편지 <strong id="letterCount">0</strong>통</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="writeBtn">✉️ 편지 남기기</button>
+          <button class="btn-secondary" id="previewToggleBtn">미리보기</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>봉인된 편지</h2>
+          <span id="openStatusText" style="font-size:12.5px;color:var(--text-sub);"></span>
+        </div>
+        <div id="letterList"></div>
+        <div class="io-row">
+          <button type="button" id="exportOneBtn">📦 이 캡슐 백업 파일 저장</button>
+        </div>
+      </section>
+    </div>
+
+    <footer>비밀의 타임캡슐 v2 · 코드 길게 눌러 복사</footer>
+  </div>
+
+  <!-- 모달: 새 타임캡슐 만들기 -->
+  <div class="overlay" id="createModal">
+    <div class="modal">
+      <h3>🔒 내 타임캡슐 만들기</h3>
+      <div class="field">
+        <label for="newCapTitle">캡슐 이름</label>
+        <input id="newCapTitle" type="text" maxlength="24" placeholder="예: 5-2반 졸업 타임캡슐" />
+      </div>
+      <div class="field">
+        <label for="newCapOwner">만든 사람 (닉네임)</label>
+        <input id="newCapOwner" type="text" maxlength="16" placeholder="예: 별빛탐험가" />
+      </div>
+      <div class="field">
+        <label for="newCapDate">열리는 날</label>
+        <input id="newCapDate" type="date" />
+      </div>
+      <div class="field">
+        <label for="newCapPin">4자리 비밀번호 (선택 · 설정/미리보기 잠금용)</label>
+        <input id="newCapPin" type="password" inputmode="numeric" maxlength="4" placeholder="비워 두면 잠금 없음" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="closeCreateBtn">취소</button>
+        <button class="btn-primary" id="confirmCreateBtn">캡슐 만들기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 비밀번호 확인 -->
+  <div class="overlay" id="pinModal">
+    <div class="modal">
+      <h3>🔐 비밀번호 입력</h3>
+      <p class="info" id="pinDesc">이 작업을 하려면 4자리 비밀번호를 입력해 주세요.</p>
+      <div class="field">
+        <input id="pinCheckInput" type="password" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" style="text-align:center;letter-spacing:0.4em;font-size:20px;" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="closePinBtn">취소</button>
+        <button class="btn-primary" id="confirmPinBtn">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 코드로 찾기 -->
+  <div class="overlay" id="codeModal">
+    <div class="modal">
+      <h3>🔑 코드로 캡슐 찾기</h3>
+      <p class="info">6자리 코드를 입력하면 해당 타임캡슐로 들어가요.</p>
+      <div class="field">
+        <label for="findCodeInput">캡슐 코드</label>
+        <input id="findCodeInput" type="text" maxlength="10" placeholder="예: STAR27" style="text-transform:uppercase;" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="closeCodeBtn">닫기</button>
+        <button class="btn-primary" id="confirmCodeBtn">들어가기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 편지 쓰기 -->
+  <div class="overlay" id="writeModal">
+    <div class="modal">
+      <h3>✉️ 타임캡슐에 넣을 편지</h3>
+      <div class="field">
+        <label for="senderInput">보내는 사람 (비워 두면 '익명 친구')</label>
+        <input id="senderInput" type="text" maxlength="20" placeholder="예: 구름친구" />
+      </div>
+      <div class="field">
+        <label>봉투 색깔</label>
+        <div class="picker-row" id="colorPicker"></div>
+      </div>
+      <div class="field">
+        <label>기분 스티커</label>
+        <div class="picker-row" id="moodPicker"></div>
+      </div>
+      <div class="field">
+        <label for="contentInput">편지 내용</label>
+        <textarea id="contentInput" maxlength="600" placeholder="열리는 날 함께 읽을 말을 자유롭게 적어 주세요!"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="closeWriteBtn">취소</button>
+        <button class="btn-primary" id="saveLetterBtn">봉인해서 넣기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 편지 읽기 -->
+  <div class="overlay" id="readModal">
+    <div class="modal">
+      <h3 id="readTitle">💌 봉인 해제!</h3>
+      <div class="letter-paper">
+        <p class="letter-body" id="readBody"></p>
+        <div class="letter-meta" id="readMeta"></div>
+      </div>
+      <div class="heart-bar">
+        <button type="button" class="heart-btn" id="heartBtn">🤍 감동이에요</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-danger" id="deleteLetterBtn">삭제</button>
+        <button class="btn-primary" id="closeReadBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 캡슐 설정 -->
+  <div class="overlay" id="settingsModal">
+    <div class="modal">
+      <h3>⚙️ 캡슐 설정</h3>
+      <div class="field">
+        <label for="editCapTitle">캡슐 이름</label>
+        <input id="editCapTitle" type="text" maxlength="24" />
+      </div>
+      <div class="field">
+        <label for="editCapDate">열리는 날</label>
+        <input id="editCapDate" type="date" />
+      </div>
+      <div class="field">
+        <label for="editCapPin">4자리 비밀번호 변경 (비워 두면 잠금 해제)</label>
+        <input id="editCapPin" type="password" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-danger" id="deleteCapBtn">캡슐 삭제</button>
+        <button class="btn-cancel" id="closeSettingsBtn">닫기</button>
+        <button class="btn-primary" id="saveSettingsBtn">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 이용 안내 -->
+  <div class="overlay" id="guideModal">
+    <div class="modal">
+      <h3>? v2 이용 안내</h3>
+      <p class="info"><strong>❄️ 눈 내리는 밤하늘</strong><br>위쪽 「❄️ 눈」 버튼으로 눈송이 효과를 켜고 끌 수 있어요.</p>
+      <p class="info"><strong>🔐 비밀번호 잠금</strong><br>캡슐을 만들 때 4자리 비밀번호를 넣으면, 미리보기와 설정 변경이 잠겨서 더 안전해요.</p>
+      <p class="info"><strong>🎆 꽃가루 & ❤️ 하트 리액션</strong><br>봉인이 풀린 편지를 열면 꽃가루가 터지고, 하트를 눌러 마음을 표시할 수 있어요.</p>
+      <p class="info"><strong>📦 백업 & 온라인 연결</strong><br>파일로 백업해 저장하거나 불러올 수 있어요. 피클 없는 친구들도 실시간으로 한 캡슐에 편지를 모으려면, 무료 호스팅(Vercel·GitHub Pages)과 저장소(Firebase·Supabase)를 연결하면 돼요.</p>
+      <div class="modal-actions">
+        <button class="btn-primary" id="closeGuideBtn">알겠어요!</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const COLORS = [
+      { id: "sky", hex: "#cde8ff", name: "하늘" },
+      { id: "pink", hex: "#ffd6e4", name: "핑크" },
+      { id: "lemon", hex: "#fff0b3", name: "레몬" },
+      { id: "mint", hex: "#c9f5e1", name: "민트" },
+      { id: "lavender", hex: "#e1d5ff", name: "라벤더" }
+    ];
+    const MOODS = ["✨", "🍀", "❄️", "🎉", "💌", "🏀"];
+
+    const KEY_CAP_PREFIX = "stc_cap_";
+    const KEY_LETTER_PREFIX = "stc_let_";
+    const KEY_SNOW = "stc_snow_on";
+
+    let currentCapId = null;
+    let selectedColor = COLORS[0].hex;
+    let selectedMood = MOODS[0];
+    let previewMode = false;
+    let readingKey = null;
+    let pinAction = null;
+
+    // 1. 배경 별 & 눈송이
+    (function makeStars() {
+      const box = document.getElementById("stars");
+      for (let i = 0; i < 46; i++) {
+        const s = document.createElement("div");
+        s.className = "star";
+        const size = (Math.random() * 2.5 + 1.2).toFixed(1);
+        s.style.width = size + "px";
+        s.style.height = size + "px";
+        s.style.left = (Math.random() * 100).toFixed(2) + "%";
+        s.style.top = (Math.random() * 76).toFixed(2) + "%";
+        s.style.animationDelay = (Math.random() * 3.6).toFixed(2) + "s";
+        box.appendChild(s);
+      }
+    })();
+
+    function isSnowOn() {
+      return localStorage.getItem(KEY_SNOW) !== "0";
+    }
+    function renderSnow() {
+      const layer = document.getElementById("snowLayer");
+      layer.innerHTML = "";
+      const on = isSnowOn();
+      document.getElementById("snowToggleBtn").textContent = on ? "❄️ 눈 ON" : "❄️ 눈 OFF";
+      document.getElementById("snowToggleBtn2").textContent = on ? "❄️" : "☁️";
+      if (!on) return;
+      for (let i = 0; i < 24; i++) {
+        const f = document.createElement("div");
+        f.className = "snowflake";
+        const sz = (Math.random() * 4.5 + 2.5).toFixed(1);
+        f.style.width = sz + "px";
+        f.style.height = sz + "px";
+        f.style.left = (Math.random() * 100).toFixed(1) + "%";
+        f.style.animationDuration = (Math.random() * 6 + 6).toFixed(2) + "s";
+        f.style.animationDelay = (Math.random() * 7).toFixed(2) + "s";
+        layer.appendChild(f);
+      }
+    }
+    function toggleSnow() {
+      localStorage.setItem(KEY_SNOW, isSnowOn() ? "0" : "1");
+      renderSnow();
+    }
+    document.getElementById("snowToggleBtn").addEventListener("click", toggleSnow);
+    document.getElementById("snowToggleBtn2").addEventListener("click", toggleSnow);
+
+    // 2. 꽃가루 애니메이션
+    function fireConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const palette = ["#ffd97d", "#ff8fab", "#9bf6ff", "#caffbf", "#bdb2ff", "#ffffff"];
+      const pieces = [];
+      for (let i = 0; i < 55; i++) {
+        pieces.push({
+          x: canvas.width * (0.2 + Math.random() * 0.6),
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 10,
+          vy: -Math.random() * 9 - 4,
+          size: Math.random() * 7 + 5,
+          color: palette[i % palette.length],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          life: 1
+        });
+      }
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.rot += p.vrot;
+          p.life -= 0.015;
+          if (p.life > 0) {
+            alive = true;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rot * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+        });
+        if (alive) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // 3. 도우미 함수
+    function randomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+    function formatDateKorean(dateStrOrIso) {
+      const d = new Date(dateStrOrIso.length === 10 ? dateStrOrIso + "T00:00:00+09:00" : dateStrOrIso);
+      if (Number.isNaN(d.getTime())) return dateStrOrIso;
+      return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
+    }
+    function getOpenTimestamp(dateStr) {
+      return new Date(dateStr + "T00:00:00+09:00").getTime();
+    }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+    function loadCapsules() {
+      const list = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(KEY_CAP_PREFIX)) {
+          try {
+            const data = JSON.parse(localStorage.getItem(k));
+            if (data && data.id) list.push(data);
+          } catch (e) {}
+        }
+      }
+      list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      return list;
+    }
+    function getCapsule(id) {
+      try { return JSON.parse(localStorage.getItem(KEY_CAP_PREFIX + id)); }
+      catch (e) { return null; }
+    }
+    function loadLetters(capId) {
+      const prefix = `${KEY_LETTER_PREFIX}${capId}_`;
+      const items = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(prefix)) {
+          try {
+            const data = JSON.parse(localStorage.getItem(k));
+            if (data && typeof data.content === "string") items.push({ key: k, ...data });
+          } catch (e) {}
+        }
+      }
+      items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      return items;
+    }
+    function isUnlocked(cap) {
+      return Date.now() >= getOpenTimestamp(cap.openDate) || previewMode;
+    }
+
+    function requirePinIfSet(cap, desc, onPass) {
+      if (!cap.pin) { onPass(); return; }
+      pinAction = { expected: cap.pin, onPass };
+      document.getElementById("pinDesc").textContent = desc;
+      document.getElementById("pinCheckInput").value = "";
+      document.getElementById("pinModal").classList.add("show");
+    }
+
+    // 4. 화면 전환 & 그리기
+    function showHome() {
+      currentCapId = null;
+      previewMode = false;
+      document.getElementById("homeView").style.display = "block";
+      document.getElementById("capsuleView").style.display = "none";
+      renderHomeList();
+    }
+    function openCapsule(id) {
+      const cap = getCapsule(id);
+      if (!cap) { showToast("해당 캡슐을 찾을 수 없어요."); return; }
+      currentCapId = id;
+      previewMode = false;
+      document.getElementById("previewToggleBtn").textContent = "미리보기";
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("capsuleView").style.display = "block";
+      renderCapsule();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function renderHomeList() {
+      const caps = loadCapsules();
+      document.getElementById("capsuleTotalText").textContent = `${caps.length}개`;
+      const box = document.getElementById("capsuleList");
+      if (caps.length === 0) {
+        box.innerHTML = `<div class="empty-state">아직 만든 타임캡슐이 없어요.<br>위 버튼을 눌러 첫 캡슐을 만들어 보세요! 🔒</div>`;
+        return;
+      }
+      const list = document.createElement("div");
+      list.className = "cap-list";
+      caps.forEach((cap) => {
+        const count = loadLetters(cap.id).length;
+        const diff = getOpenTimestamp(cap.openDate) - Date.now();
+        const isOpen = diff <= 0;
+        const dDay = isOpen ? "열림!" : `D-${Math.ceil(diff / 86400000)}`;
+        const lockIcon = cap.pin ? " · 🔐" : "";
+        const btn = document.createElement("button");
+        btn.className = "cap-item";
+        btn.innerHTML = `
+          <div>
+            <div class="cap-item-title">${escapeHtml(cap.title)}${lockIcon}</div>
+            <div class="cap-item-meta">${escapeHtml(cap.owner || "익명")} · 편지 ${count}통 · 코드 ${escapeHtml(cap.code)}</div>
+          </div>
+          <span class="cap-badge ${isOpen ? "open" : ""}">${dDay}</span>
+        `;
+        btn.addEventListener("click", () => openCapsule(cap.id));
+        list.appendChild(btn);
+      });
+      box.innerHTML = "";
+      box.appendChild(list);
+    }
+    function renderCountdown() {
+      if (!currentCapId) return;
+      const cap = getCapsule(currentCapId);
+      if (!cap) return;
+      const diff = getOpenTimestamp(cap.openDate) - Date.now();
+      const label = document.getElementById("countdownLabel");
+      const timerArea = document.getElementById("timerArea");
+      const openBanner = document.getElementById("openBanner");
+      const previewBanner = document.getElementById("previewBanner");
+      const statusText = document.getElementById("openStatusText");
+
+      previewBanner.classList.toggle("show", previewMode && diff > 0);
+      if (diff <= 0) {
+        label.innerHTML = `<strong>${formatDateKorean(cap.openDate)}</strong>에 봉인이 풀렸어요`;
+        timerArea.style.display = "none";
+        openBanner.style.display = "block";
+        statusText.textContent = "눌러서 열어 보기";
+        return;
+      }
+      label.innerHTML = `<strong>${formatDateKorean(cap.openDate)}</strong>까지 남은 시간`;
+      timerArea.style.display = "grid";
+      openBanner.style.display = "none";
+      statusText.textContent = previewMode ? "미리보기 열림" : "열리는 날까지 봉인";
+      const totalSec = Math.floor(diff / 1000);
+      document.getElementById("dDays").textContent = String(Math.floor(totalSec / 86400));
+      document.getElementById("dHours").textContent = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0");
+      document.getElementById("dMins").textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      document.getElementById("dSecs").textContent = String(totalSec % 60).padStart(2, "0");
+    }
+    function renderJar(letters) {
+      const g = document.getElementById("jarLetters");
+      g.innerHTML = "";
+      document.getElementById("letterCount").textContent = String(letters.length);
+      const maxDraw = Math.min(letters.length, 16);
+      for (let i = 0; i < maxDraw; i++) {
+        const l = letters[letters.length - 1 - i];
+        const col = i % 4;
+        const row = Math.floor(i / 4);
+        const x = 60 + col * 24 + ((row % 2) * 4 - 2);
+        const y = 148 - row * 20;
+        const rot = ((i * 37) % 24) - 12;
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", String(x - 10));
+        rect.setAttribute("y", String(y - 7));
+        rect.setAttribute("width", "24");
+        rect.setAttribute("height", "16");
+        rect.setAttribute("rx", "3");
+        rect.setAttribute("fill", l.color || "#cde8ff");
+        rect.setAttribute("stroke", "rgba(0,0,0,0.16)");
+        rect.setAttribute("stroke-width", "1");
+        rect.setAttribute("transform", `rotate(${rot} ${x} ${y})`);
+        g.appendChild(rect);
+      }
+    }
+    function renderCapsule() {
+      const cap = getCapsule(currentCapId);
+      if (!cap) { showHome(); return; }
+      document.getElementById("capsuleTitle").textContent = cap.title;
+      document.getElementById("capCodeText").textContent = `코드: ${cap.code}`;
+      document.getElementById("capPinBadge").style.display = cap.pin ? "inline-flex" : "none";
+      renderCountdown();
+
+      const letters = loadLetters(cap.id);
+      renderJar(letters);
+      const list = document.getElementById("letterList");
+      const open = isUnlocked(cap);
+      if (letters.length === 0) {
+        list.innerHTML = `<div class="empty-state">아직 담긴 편지가 없어요.<br>첫 번째 편지를 봉인해 보세요! 💌</div>`;
+        return;
+      }
+      const grid = document.createElement("div");
+      grid.className = "letter-grid";
+      letters.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.className = "env-card";
+        btn.style.background = item.color || COLORS[0].hex;
+        const createdDate = item.createdAt ? formatDateKorean(new Date(item.createdAt).toISOString()) : "";
+        const heart = item.liked ? "❤️" : "";
+        btn.innerHTML = `
+          <div class="env-top">
+            <span>${item.mood || "💌"}</span>
+            <span class="env-lock ${open ? "open" : ""}">${open ? "열기" : "봉인됨"}</span>
+          </div>
+          <div>
+            <div class="env-from">From. ${escapeHtml(item.sender || "익명 친구")}</div>
+            <div class="env-date"><span>${createdDate}</span><span>${heart}</span></div>
+          </div>
+        `;
+        btn.addEventListener("click", () => {
+          if (!isUnlocked(cap)) {
+            btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake");
+            showToast(`${formatDateKorean(cap.openDate)}에 열려요!`);
+            return;
+          }
+          openReadModal(item);
+          fireConfetti();
+        });
+        grid.appendChild(btn);
+      });
+      list.innerHTML = "";
+      list.appendChild(grid);
+    }
+    function initPickers() {
+      const cBox = document.getElementById("colorPicker");
+      cBox.innerHTML = "";
+      COLORS.forEach((c) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "color-dot" + (c.hex === selectedColor ? " active" : "");
+        b.style.background = c.hex;
+        b.title = c.name;
+        b.addEventListener("click", () => { selectedColor = c.hex; initPickers(); });
+        cBox.appendChild(b);
+      });
+      const mBox = document.getElementById("moodPicker");
+      mBox.innerHTML = "";
+      MOODS.forEach((m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mood-btn" + (m === selectedMood ? " active" : "");
+        b.textContent = m;
+        b.addEventListener("click", () => { selectedMood = m; initPickers(); });
+        mBox.appendChild(b);
+      });
+    }
+    function openReadModal(item) {
+      readingKey = item.key;
+      document.getElementById("readTitle").textContent = `${item.mood || "💌"} ${item.sender || "익명 친구"}의 편지`;
+      document.getElementById("readBody").textContent = item.content;
+      const dateText = item.createdAt ? formatDateKorean(new Date(item.createdAt).toISOString()) : "";
+      document.getElementById("readMeta").textContent = `작성일: ${dateText}`;
+      const hb = document.getElementById("heartBtn");
+      hb.classList.toggle("liked", !!item.liked);
+      hb.textContent = item.liked ? "❤️ 마음 저장됨!" : "🤍 감동이에요";
+      document.getElementById("readModal").classList.add("show");
+    }
+
+    // 백업 저장 / 불러오기
+    function downloadJson(obj, filename) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById("exportAllBtn").addEventListener("click", () => {
+      const capsules = loadCapsules().map((c) => ({ capsule: c, letters: loadLetters(c.id) }));
+      if (capsules.length === 0) { showToast("백업할 캡슐이 아직 없어요."); return; }
+      downloadJson({ version: 2, capsules }, "secret-time-capsule-backup.json");
+      showToast("전체 백업 파일을 저장했어요!");
+    });
+    document.getElementById("exportOneBtn").addEventListener("click", () => {
+      const cap = getCapsule(currentCapId);
+      if (!cap) return;
+      downloadJson({ version: 2, capsules: [{ capsule: cap, letters: loadLetters(cap.id) }] }, `capsule-${cap.code}.json`);
+      showToast(`${cap.code} 백업 파일을 저장했어요!`);
+    });
+    document.getElementById("importFileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || !Array.isArray(parsed.capsules)) throw new Error("bad");
+          let added = 0;
+          parsed.capsules.forEach((entry) => {
+            if (!entry.capsule || !entry.capsule.id) return;
+            localStorage.setItem(KEY_CAP_PREFIX + entry.capsule.id, JSON.stringify(entry.capsule));
+            if (Array.isArray(entry.letters)) {
+              entry.letters.forEach((l) => {
+                const { key, ...rest } = l;
+                const targetKey = key && key.startsWith(KEY_LETTER_PREFIX)
+                  ? key
+                  : `${KEY_LETTER_PREFIX}${entry.capsule.id}_${Date.now()}_${Math.floor(Math.random() * 999)}`;
+                localStorage.setItem(targetKey, JSON.stringify(rest));
+              });
+            }
+            added++;
+          });
+          renderHomeList();
+          showToast(`캡슐 ${added}개를 불러왔어요!`);
+        } catch (err) {
+          showToast("올바른 백업 파일이 아니에요.");
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    // 이벤트 연결
+    document.getElementById("heroJar").addEventListener("click", () => {
+      const jar = document.getElementById("heroJar");
+      jar.classList.remove("shake"); void jar.offsetWidth; jar.classList.add("shake");
+      fireConfetti();
+      showToast("누구나 나만의 타임캡슐을 만들 수 있어요! ✨");
+    });
+    document.getElementById("guideBtn").addEventListener("click", () => document.getElementById("guideModal").classList.add("show"));
+    document.getElementById("closeGuideBtn").addEventListener("click", () => document.getElementById("guideModal").classList.remove("show"));
+
+    document.getElementById("openCreateBtn").addEventListener("click", () => {
+      document.getElementById("newCapTitle").value = "";
+      document.getElementById("newCapOwner").value = "";
+      document.getElementById("newCapDate").value = "2027-01-12";
+      document.getElementById("newCapPin").value = "";
+      document.getElementById("createModal").classList.add("show");
+    });
+    document.getElementById("closeCreateBtn").addEventListener("click", () => document.getElementById("createModal").classList.remove("show"));
+    document.getElementById("confirmCreateBtn").addEventListener("click", () => {
+      const title = document.getElementById("newCapTitle").value.trim();
+      const owner = document.getElementById("newCapOwner").value.trim() || "익명";
+      const openDate = document.getElementById("newCapDate").value || "2027-01-12";
+      const pin = document.getElementById("newCapPin").value.trim();
+      if (!title) { showToast("캡슐 이름을 적어 주세요!"); return; }
+      if (pin && !/^\d{4}$/.test(pin)) { showToast("비밀번호는 숫자 4자리로 적어 주세요!"); return; }
+      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      const cap = { id, code: randomCode(), title, owner, openDate, pin: pin || "", createdAt: Date.now() };
+      localStorage.setItem(KEY_CAP_PREFIX + id, JSON.stringify(cap));
+      document.getElementById("createModal").classList.remove("show");
+      showToast(`캡슐 완성! 코드: ${cap.code}`);
+      openCapsule(id);
+    });
+
+    document.getElementById("closePinBtn").addEventListener("click", () => {
+      document.getElementById("pinModal").classList.remove("show");
+      pinAction = null;
+    });
+    document.getElementById("confirmPinBtn").addEventListener("click", () => {
+      const val = document.getElementById("pinCheckInput").value.trim();
+      if (!pinAction) return;
+      if (val !== pinAction.expected) { showToast("비밀번호가 맞지 않아요!"); return; }
+      const fn = pinAction.onPass;
+      pinAction = null;
+      document.getElementById("pinModal").classList.remove("show");
+      fn();
+    });
+
+    document.getElementById("openCodeBtn").addEventListener("click", () => {
+      document.getElementById("findCodeInput").value = "";
+      document.getElementById("codeModal").classList.add("show");
+    });
+    document.getElementById("closeCodeBtn").addEventListener("click", () => document.getElementById("codeModal").classList.remove("show"));
+    document.getElementById("confirmCodeBtn").addEventListener("click", () => {
+      const code = document.getElementById("findCodeInput").value.trim().toUpperCase();
+      if (!code) { showToast("코드를 입력해 주세요!"); return; }
+      const found = loadCapsules().find((c) => c.code === code);
+      if (!found) { showToast("이 기기에서 그 코드를 찾지 못했어요."); return; }
+      document.getElementById("codeModal").classList.remove("show");
+      openCapsule(found.id);
+    });
+
+    document.getElementById("backHomeBtn").addEventListener("click", showHome);
+    document.getElementById("jarWrap").addEventListener("click", () => {
+      if (!currentCapId) return;
+      const jar = document.getElementById("jarWrap");
+      jar.classList.remove("shake"); void jar.offsetWidth; jar.classList.add("shake");
+      const count = loadLetters(currentCapId).length;
+      showToast(count > 0 ? `${count}통의 편지가 봉인돼 있어요!` : "첫 편지를 넣어 보세요!");
+    });
+
+    document.getElementById("writeBtn").addEventListener("click", () => {
+      document.getElementById("senderInput").value = "";
+      document.getElementById("contentInput").value = "";
+      initPickers();
+      document.getElementById("writeModal").classList.add("show");
+    });
+    document.getElementById("closeWriteBtn").addEventListener("click", () => document.getElementById("writeModal").classList.remove("show"));
+    document.getElementById("saveLetterBtn").addEventListener("click", () => {
+      if (!currentCapId) return;
+      const sender = document.getElementById("senderInput").value.trim() || "익명 친구";
+      const content = document.getElementById("contentInput").value.trim();
+      if (!content) { showToast("편지 내용을 한 줄이라도 적어 주세요!"); return; }
+      const lid = Date.now() + "_" + Math.floor(Math.random() * 1000);
+      const data = { sender, content, color: selectedColor, mood: selectedMood, liked: false, createdAt: Date.now() };
+      localStorage.setItem(`${KEY_LETTER_PREFIX}${currentCapId}_${lid}`, JSON.stringify(data));
+      document.getElementById("writeModal").classList.remove("show");
+      renderCapsule();
+      const jar = document.getElementById("jarWrap");
+      jar.classList.remove("shake"); void jar.offsetWidth; jar.classList.add("shake");
+      showToast("타임캡슐에 편지를 봉인했어요! 🔒");
+    });
+
+    document.getElementById("heartBtn").addEventListener("click", () => {
+      if (!readingKey) return;
+      try {
+        const data = JSON.parse(localStorage.getItem(readingKey));
+        if (!data) return;
+        data.liked = !data.liked;
+        localStorage.setItem(readingKey, JSON.stringify(data));
+        const hb = document.getElementById("heartBtn");
+        hb.classList.toggle("liked", data.liked);
+        hb.textContent = data.liked ? "❤️ 마음 저장됨!" : "🤍 감동이에요";
+        if (data.liked) fireConfetti();
+        renderCapsule();
+      } catch (e) {}
+    });
+    document.getElementById("closeReadBtn").addEventListener("click", () => {
+      document.getElementById("readModal").classList.remove("show");
+      readingKey = null;
+    });
+    document.getElementById("deleteLetterBtn").addEventListener("click", () => {
+      if (readingKey) {
+        localStorage.removeItem(readingKey);
+        document.getElementById("readModal").classList.remove("show");
+        readingKey = null;
+        renderCapsule();
+        showToast("편지를 지웠어요.");
+      }
+    });
+
+    document.getElementById("previewToggleBtn").addEventListener("click", (e) => {
+      const cap = getCapsule(currentCapId);
+      if (!cap) return;
+      if (previewMode) {
+        previewMode = false;
+        e.target.textContent = "미리보기";
+        renderCapsule();
+        showToast("다시 봉인 상태로 돌렸어요.");
+        return;
+      }
+      requirePinIfSet(cap, "미리보기를 켜려면 4자리 비밀번호를 입력해 주세요.", () => {
+        previewMode = true;
+        e.target.textContent = "미리보기 끄기";
+        renderCapsule();
+        showToast("테스트용 미리보기를 켰어요!");
+      });
+    });
+
+    document.getElementById("capSettingsBtn").addEventListener("click", () => {
+      const cap = getCapsule(currentCapId);
+      if (!cap) return;
+      requirePinIfSet(cap, "설정을 열려면 4자리 비밀번호를 입력해 주세요.", () => {
+        document.getElementById("editCapTitle").value = cap.title;
+        document.getElementById("editCapDate").value = cap.openDate;
+        document.getElementById("editCapPin").value = cap.pin || "";
+        document.getElementById("settingsModal").classList.add("show");
+      });
+    });
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => document.getElementById("settingsModal").classList.remove("show"));
+    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+      const cap = getCapsule(currentCapId);
+      if (!cap) return;
+      const pin = document.getElementById("editCapPin").value.trim();
+      if (pin && !/^\d{4}$/.test(pin)) { showToast("비밀번호는 숫자 4자리로 적어 주세요!"); return; }
+      cap.title = document.getElementById("editCapTitle").value.trim() || cap.title;
+      cap.openDate = document.getElementById("editCapDate").value || cap.openDate;
+      cap.pin = pin || "";
+      localStorage.setItem(KEY_CAP_PREFIX + cap.id, JSON.stringify(cap));
+      document.getElementById("settingsModal").classList.remove("show");
+      renderCapsule();
+      showToast("설정을 저장했어요!");
+    });
+    document.getElementById("deleteCapBtn").addEventListener("click", () => {
+      if (!currentCapId) return;
+      const prefix = `${KEY_LETTER_PREFIX}${currentCapId}_`;
+      const keysToRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(prefix)) keysToRemove.push(k);
+      }
+      keysToRemove.forEach((k) => localStorage.removeItem(k));
+      localStorage.removeItem(KEY_CAP_PREFIX + currentCapId);
+      document.getElementById("settingsModal").classList.remove("show");
+      showToast("타임캡슐을 삭제했어요.");
+      showHome();
+    });
+
+    renderSnow();
+    showHome();
+    setInterval(renderCountdown, 1000);
+  </script>
+</body>
+</html>

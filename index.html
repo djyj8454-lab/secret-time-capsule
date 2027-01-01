@@ -673,6 +673,22 @@
     .modal-actions button { width: auto; flex: 1; }
     .btn-cancel { background: #ece3d5; color: #4f4335; }
     .btn-danger { background: #ffe3e3; color: #9e2a2b; flex: 0 0 auto !important; padding: 0 16px; }
+    .btn-danger-solid { background: #e05a5f; color: #fff; }
+    .confirm-box {
+      background: #fff2f2;
+      border: 1.5px solid #f3bcbc;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-top: 14px;
+    }
+    .confirm-text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #8a2a2c;
+      font-weight: 700;
+    }
+    .confirm-box .modal-actions { margin-top: 10px; }
 
     .toast {
       position: fixed;
@@ -1001,9 +1017,16 @@
         <input id="editCapPin" type="password" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" />
       </div>
       <div class="modal-actions">
-        <button class="btn-danger" id="deleteCapBtn">캡슐 삭제</button>
-        <button class="btn-cancel" id="closeSettingsBtn">닫기</button>
-        <button class="btn-primary" id="saveSettingsBtn">저장</button>
+        <button class="btn-danger" id="deleteCapBtn" type="button">캡슐 삭제</button>
+        <button class="btn-cancel" id="closeSettingsBtn" type="button">닫기</button>
+        <button class="btn-primary" id="saveSettingsBtn" type="button">저장</button>
+      </div>
+      <div class="confirm-box" id="deleteConfirmBox" style="display:none;">
+        <p class="confirm-text">정말 이 캡슐을 삭제할까요?<br>친구들과 함께 넣은 편지도 모두 사라지고 되돌릴 수 없어요.</p>
+        <div class="modal-actions">
+          <button class="btn-cancel" id="cancelDeleteCapBtn" type="button">취소</button>
+          <button class="btn-danger-solid" id="confirmDeleteCapBtn" type="button">정말 삭제</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1015,7 +1038,7 @@
       <p class="info"><strong>🌐 온라인 실시간 연결</strong><br>이제 캡슐과 편지는 Firebase 온라인 저장소에 저장돼요. 친구가 다른 폰에서 넣은 편지도 <strong>↻ 새로고침</strong> 버튼으로 바로 받아 볼 수 있어요. 위쪽 뱃지(🟢 온라인 연결됨 / 🔴 연결 오류)로 연결 상태를 알 수 있어요.</p>
       <p class="info"><strong>🔗 친구 초대 링크</strong><br>캡슐 화면 위의 초대 링크를 복사해 카톡·인스타로 보내면, 친구는 링크를 누르기만 해도 바로 그 캡슐에 들어와요!</p>
       <p class="info"><strong>🔐 비밀번호 잠금</strong><br>4자리 비밀번호는 미리보기와 설정 변경을 막는 <strong>간편 잠금</strong>이에요. 정말 중요한 비밀은 편지에 적지 않는 게 좋아요.</p>
-      <p class="info"><strong>❄️ 눈 내리는 밤하늘 · 🎆 꽃가루 · ❤️ 하트 · 📦 백업</strong><br>위쪽 「❄️ 눈」 버튼으로 눈송이를 켜고 끌 수 있고, 봉인이 풀린 편지를 열면 꽃가루가 터져요. 하트를 눌러 마음을 표시하고, JSON 파일로 백업하거나 불러올 수도 있어요.</p>
+      <p class="info"><strong>❄️ 눈 내리는 밤하늘 · 🎆 꽃가루 · ❤️ 하트 · 📦 백업</strong><br>위쪽 「❄️ 눈」 버튼으로 눈송이를 켜고 끌 수 있고, 봉인이 풀린 편지를 열면 꽃가루가 터져요. 하트를 눌러 마음을 표시하고, JSON 파일로 백업하거나 불러올 수도 있어요. 캡슐 삭제는 설정에서 「캡슐 삭제」를 누른 뒤 한 번 더 확인해요.</p>
       <div class="modal-actions">
         <button class="btn-primary" id="closeGuideBtn">알겠어요!</button>
       </div>
@@ -1050,8 +1073,6 @@
     let previewMode = false;
     let readingKey = null;
     let pinAction = null;
-    let deleteCapArmed = false;
-    let deleteCapTimer = null;
 
     // ---------- 0. 연결 상태 뱃지 ----------
     function setConn(state) {
@@ -2013,11 +2034,9 @@
       });
     });
 
-    function resetDeleteCapBtn() {
-      deleteCapArmed = false;
-      clearTimeout(deleteCapTimer);
-      const b = document.getElementById("deleteCapBtn");
-      if (b) b.textContent = "캡슐 삭제";
+    function hideDeleteConfirm() {
+      const box = document.getElementById("deleteConfirmBox");
+      if (box) box.style.display = "none";
     }
 
     document.getElementById("capSettingsBtn").addEventListener("click", () => {
@@ -2027,13 +2046,13 @@
         document.getElementById("editCapTitle").value = cap.title;
         document.getElementById("editCapDate").value = cap.openDate;
         document.getElementById("editCapPin").value = cap.pin || "";
-        resetDeleteCapBtn();
+        hideDeleteConfirm();
         document.getElementById("settingsModal").classList.add("show");
       });
     });
     document.getElementById("closeSettingsBtn").addEventListener("click", () => {
       document.getElementById("settingsModal").classList.remove("show");
-      resetDeleteCapBtn();
+      hideDeleteConfirm();
     });
     document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
       const cap = currentCapsule;
@@ -2056,21 +2075,20 @@
         }
       });
     });
-    document.getElementById("deleteCapBtn").addEventListener("click", async () => {
+    document.getElementById("deleteCapBtn").addEventListener("click", () => {
       if (!currentCode) return;
-      const btn = document.getElementById("deleteCapBtn");
-      if (!deleteCapArmed) {
-        deleteCapArmed = true;
-        btn.textContent = "한 번 더 누르면 삭제!";
-        deleteCapTimer = setTimeout(resetDeleteCapBtn, 12000);
-        return;
-      }
-      resetDeleteCapBtn();
+      document.getElementById("deleteConfirmBox").style.display = "block";
+    });
+    document.getElementById("cancelDeleteCapBtn").addEventListener("click", hideDeleteConfirm);
+    document.getElementById("confirmDeleteCapBtn").addEventListener("click", async () => {
+      if (!currentCode) return;
+      const btn = document.getElementById("confirmDeleteCapBtn");
       const code = currentCode;
       await withBusy(btn, "삭제 중…", async () => {
         try {
           await dbDeleteCapsule(code);
           removeMyCode(code);
+          hideDeleteConfirm();
           document.getElementById("settingsModal").classList.remove("show");
           showToast("타임캡슐을 삭제했어요.");
           showHome();

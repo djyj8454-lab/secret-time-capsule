@@ -92,6 +92,20 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .brand {
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 600;
+      white-space: nowrap;
     }
     .top-actions {
       display: flex;
@@ -108,8 +122,43 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
     .ghost-btn:active { transform: scale(0.96); }
+    .ghost-btn.sm {
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      border-radius: 10px;
+    }
+
+    /* 연결 상태 뱃지 */
+    .conn-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      line-height: 1.2;
+    }
+    .conn-badge.checking {
+      background: rgba(255, 224, 130, 0.16);
+      border-color: rgba(255, 224, 130, 0.4);
+      color: #ffe8a3;
+    }
+    .conn-badge.online {
+      background: rgba(114, 232, 174, 0.18);
+      border-color: rgba(114, 232, 174, 0.45);
+      color: #b4ffda;
+    }
+    .conn-badge.offline {
+      background: rgba(255, 120, 120, 0.2);
+      border-color: rgba(255, 120, 120, 0.55);
+      color: #ffb8b8;
+    }
 
     .panel {
       background: var(--card-bg);
@@ -196,6 +245,7 @@
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
     button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.6; cursor: default; }
     .btn-primary {
       width: 100%;
       background: linear-gradient(135deg, #ffe294 0%, #ffc857 100%);
@@ -236,6 +286,13 @@
       font-weight: 400;
       margin: 0;
     }
+    .section-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .small-text { font-size: 12.5px; color: var(--text-sub); }
+
     .cap-list { display: flex; flex-direction: column; gap: 10px; }
     .cap-item {
       width: 100%;
@@ -252,6 +309,11 @@
       cursor: pointer;
     }
     .cap-item:active { transform: scale(0.98); }
+    .cap-item.err {
+      cursor: default;
+      border-style: dashed;
+      border-color: rgba(255, 140, 140, 0.5);
+    }
     .cap-item-title { font-weight: 800; font-size: 16px; margin-bottom: 3px; }
     .cap-item-meta { font-size: 12.5px; color: var(--text-sub); }
     .cap-badge {
@@ -266,6 +328,10 @@
     .cap-badge.open {
       background: rgba(114, 232, 174, 0.22);
       color: #b4ffda;
+    }
+    .cap-badge.err {
+      background: rgba(255, 120, 120, 0.22);
+      color: #ffb8b8;
     }
 
     .cap-header { text-align: center; margin-bottom: 14px; }
@@ -304,6 +370,46 @@
       border: 1px solid rgba(116, 152, 255, 0.4);
       padding: 5px 10px;
       border-radius: 99px;
+    }
+
+    /* 친구 초대 링크 상자 */
+    .share-box {
+      margin-top: 12px;
+      background: rgba(14, 20, 44, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 12px;
+      text-align: left;
+    }
+    .share-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+    .share-link {
+      width: 100%;
+      border: 1px solid rgba(255, 217, 125, 0.35);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffe8a3;
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 12.5px;
+      padding: 10px 10px;
+      outline: none;
+      cursor: pointer;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+    .share-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .share-actions .ghost-btn {
+      flex: 1;
+      min-height: 40px;
+      font-size: 13px;
     }
 
     .countdown-label {
@@ -577,17 +683,18 @@
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 11px 18px;
-      border-radius: 99px;
+      border-radius: 18px;
       font-size: 14px;
       font-weight: 600;
+      line-height: 1.45;
+      text-align: center;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 60;
-      white-space: nowrap;
-      max-width: 92vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      max-width: 88vw;
+      width: max-content;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -608,7 +715,10 @@
     <!-- ========== 화면 1: 홈 ========== -->
     <div id="homeView">
       <div class="topbar">
-        <span style="font-size:13px;color:var(--text-sub);font-weight:600;">🔒 비밀의 타임캡슐 v2</span>
+        <div class="top-left">
+          <span class="brand">🔒 비밀의 타임캡슐 v3</span>
+          <span class="conn-badge checking" data-conn-badge>🟡 연결 확인 중…</span>
+        </div>
         <div class="top-actions">
           <button class="ghost-btn" id="snowToggleBtn">❄️ 눈</button>
           <button class="ghost-btn" id="guideBtn">? 안내</button>
@@ -616,7 +726,7 @@
       </div>
 
       <section class="panel hero">
-        <div class="hero-badge">v2 업그레이드 · 눈 내리는 타임캡슐</div>
+        <div class="hero-badge">v3 온라인 실시간 · 친구와 함께</div>
         <h1>비밀의 타임캡슐</h1>
         <p>정한 날까지 꽁꽁 봉인해 두고,<br>그날 꽃가루와 함께 마음을 열어 보세요.</p>
 
@@ -659,8 +769,11 @@
 
       <section class="panel">
         <div class="section-head">
-          <h2>만든 타임캡슐</h2>
-          <span id="capsuleTotalText" style="font-size:13px;color:var(--text-sub);">0개</span>
+          <h2>만든·방문한 타임캡슐</h2>
+          <div class="section-right">
+            <span id="capsuleTotalText" class="small-text">0개</span>
+            <button class="ghost-btn sm" id="homeRefreshBtn">↻ 새로고침</button>
+          </div>
         </div>
         <div id="capsuleList"></div>
         <div class="io-row">
@@ -669,8 +782,8 @@
           <input id="importFileInput" type="file" accept=".json,application/json" style="display:none;" />
         </div>
         <div class="hint-box">
-          <strong>v2 새로워진 점:</strong> ❄️ 눈 내리는 밤하늘 · 🔐 4자리 비밀번호 잠금 · 🎆 열릴 때 꽃가루 · ❤️ 하트 리액션 · 📦 파일로 백업·전달!<br>
-          <span style="opacity:0.85;">※ 실시간 온라인(피클 없는 친구와 한곳에 모으기)은 무료 웹 호스팅 + Firebase·Supabase 저장소를 연결하는 다음 단계에서 가능해요.</span>
+          <strong>v3 새로워진 점:</strong> 🌐 온라인 실시간 연결 · 🔗 친구 초대 링크 공유 · ↻ 새로고침으로 친구가 방금 남긴 편지 확인!<br>
+          <span style="opacity:0.85;">❄️ 눈 내리는 밤하늘 · 🔐 4자리 비밀번호 잠금 · 🎆 꽃가루 · ❤️ 하트 리액션 · 📦 JSON 백업은 그대로예요.</span>
         </div>
       </section>
     </div>
@@ -678,7 +791,10 @@
     <!-- ========== 화면 2: 타임캡슐 내부 ========== -->
     <div id="capsuleView" style="display:none;">
       <div class="topbar">
-        <button class="ghost-btn" id="backHomeBtn">← 처음으로</button>
+        <div class="top-left">
+          <button class="ghost-btn" id="backHomeBtn">← 처음으로</button>
+          <span class="conn-badge checking" data-conn-badge>🟡 연결 확인 중…</span>
+        </div>
         <div class="top-actions">
           <button class="ghost-btn" id="snowToggleBtn2">❄️</button>
           <button class="ghost-btn" id="capSettingsBtn">⚙️ 설정</button>
@@ -690,6 +806,14 @@
         <div class="pill-row">
           <div class="cap-code-pill" id="capCodeText">코드: ------</div>
           <div class="pin-pill" id="capPinBadge" style="display:none;">🔐 비밀번호 잠금</div>
+        </div>
+        <div class="share-box">
+          <div class="share-label">🔗 친구 초대 링크 (누르면 복사돼요)</div>
+          <input class="share-link" id="shareLinkInput" readonly aria-label="친구 초대 링크" />
+          <div class="share-actions">
+            <button class="ghost-btn" id="copyLinkBtn">📋 링크 복사</button>
+            <button class="ghost-btn" id="shareLinkBtn">🔗 링크 공유</button>
+          </div>
         </div>
       </div>
 
@@ -742,7 +866,10 @@
       <section class="panel">
         <div class="section-head">
           <h2>봉인된 편지</h2>
-          <span id="openStatusText" style="font-size:12.5px;color:var(--text-sub);"></span>
+          <div class="section-right">
+            <span id="openStatusText" class="small-text"></span>
+            <button class="ghost-btn sm" id="refreshCapBtn">↻ 새로고침</button>
+          </div>
         </div>
         <div id="letterList"></div>
         <div class="io-row">
@@ -751,7 +878,7 @@
       </section>
     </div>
 
-    <footer>비밀의 타임캡슐 v2 · 코드 길게 눌러 복사</footer>
+    <footer>비밀의 타임캡슐 v3 · 온라인 실시간 연동 · 초대 링크를 눌러 복사</footer>
   </div>
 
   <!-- 모달: 새 타임캡슐 만들기 -->
@@ -771,7 +898,7 @@
         <input id="newCapDate" type="date" />
       </div>
       <div class="field">
-        <label for="newCapPin">4자리 비밀번호 (선택 · 설정/미리보기 잠금용)</label>
+        <label for="newCapPin">4자리 비밀번호 (선택 · 설정/미리보기 간편 잠금용)</label>
         <input id="newCapPin" type="password" inputmode="numeric" maxlength="4" placeholder="비워 두면 잠금 없음" />
       </div>
       <div class="modal-actions">
@@ -800,7 +927,7 @@
   <div class="overlay" id="codeModal">
     <div class="modal">
       <h3>🔑 코드로 캡슐 찾기</h3>
-      <p class="info">6자리 코드를 입력하면 해당 타임캡슐로 들어가요.</p>
+      <p class="info">6자리 코드를 입력하면 온라인에 있는 타임캡슐을 찾아 들어가요.</p>
       <div class="field">
         <label for="findCodeInput">캡슐 코드</label>
         <input id="findCodeInput" type="text" maxlength="10" placeholder="예: STAR27" style="text-transform:uppercase;" />
@@ -884,11 +1011,11 @@
   <!-- 모달: 이용 안내 -->
   <div class="overlay" id="guideModal">
     <div class="modal">
-      <h3>? v2 이용 안내</h3>
-      <p class="info"><strong>❄️ 눈 내리는 밤하늘</strong><br>위쪽 「❄️ 눈」 버튼으로 눈송이 효과를 켜고 끌 수 있어요.</p>
-      <p class="info"><strong>🔐 비밀번호 잠금</strong><br>캡슐을 만들 때 4자리 비밀번호를 넣으면, 미리보기와 설정 변경이 잠겨서 더 안전해요.</p>
-      <p class="info"><strong>🎆 꽃가루 & ❤️ 하트 리액션</strong><br>봉인이 풀린 편지를 열면 꽃가루가 터지고, 하트를 눌러 마음을 표시할 수 있어요.</p>
-      <p class="info"><strong>📦 백업 & 온라인 연결</strong><br>파일로 백업해 저장하거나 불러올 수 있어요. 피클 없는 친구들도 실시간으로 한 캡슐에 편지를 모으려면, 무료 호스팅(Vercel·GitHub Pages)과 저장소(Firebase·Supabase)를 연결하면 돼요.</p>
+      <h3>? v3 이용 안내</h3>
+      <p class="info"><strong>🌐 온라인 실시간 연결</strong><br>이제 캡슐과 편지는 Firebase 온라인 저장소에 저장돼요. 친구가 다른 폰에서 넣은 편지도 <strong>↻ 새로고침</strong> 버튼으로 바로 받아 볼 수 있어요. 위쪽 뱃지(🟢 온라인 연결됨 / 🔴 연결 오류)로 연결 상태를 알 수 있어요.</p>
+      <p class="info"><strong>🔗 친구 초대 링크</strong><br>캡슐 화면 위의 초대 링크를 복사해 카톡·인스타로 보내면, 친구는 링크를 누르기만 해도 바로 그 캡슐에 들어와요!</p>
+      <p class="info"><strong>🔐 비밀번호 잠금</strong><br>4자리 비밀번호는 미리보기와 설정 변경을 막는 <strong>간편 잠금</strong>이에요. 정말 중요한 비밀은 편지에 적지 않는 게 좋아요.</p>
+      <p class="info"><strong>❄️ 눈 내리는 밤하늘 · 🎆 꽃가루 · ❤️ 하트 · 📦 백업</strong><br>위쪽 「❄️ 눈」 버튼으로 눈송이를 켜고 끌 수 있고, 봉인이 풀린 편지를 열면 꽃가루가 터져요. 하트를 눌러 마음을 표시하고, JSON 파일로 백업하거나 불러올 수도 있어요.</p>
       <div class="modal-actions">
         <button class="btn-primary" id="closeGuideBtn">알겠어요!</button>
       </div>
@@ -907,18 +1034,184 @@
     ];
     const MOODS = ["✨", "🍀", "❄️", "🎉", "💌", "🏀"];
 
-    const KEY_CAP_PREFIX = "stc_cap_";
-    const KEY_LETTER_PREFIX = "stc_let_";
+    // Firebase Realtime Database (REST API)
+    const DB_URL = "https://secret-time-capsule-d8b1e-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const SHARE_BASE = "https://djyj8454-lab.github.io/secret-time-capsule/";
+
+    const KEY_MY_CODES = "stc_my_codes";
     const KEY_SNOW = "stc_snow_on";
 
-    let currentCapId = null;
+    let currentCode = null;
+    let currentCapsule = null;
+    let currentLetters = [];
+    let homeLoadSeq = 0;
     let selectedColor = COLORS[0].hex;
     let selectedMood = MOODS[0];
     let previewMode = false;
     let readingKey = null;
     let pinAction = null;
+    let deleteCapArmed = false;
+    let deleteCapTimer = null;
 
-    // 1. 배경 별 & 눈송이
+    // ---------- 0. 연결 상태 뱃지 ----------
+    function setConn(state) {
+      const conf = {
+        online: { text: "🟢 온라인 연결됨", cls: "online" },
+        offline: { text: "🔴 연결 오류", cls: "offline" },
+        checking: { text: "🟡 연결 확인 중…", cls: "checking" }
+      }[state] || { text: "🟡 연결 확인 중…", cls: "checking" };
+      document.querySelectorAll("[data-conn-badge]").forEach((el) => {
+        el.textContent = conf.text;
+        el.className = "conn-badge " + conf.cls;
+      });
+    }
+
+    class DbError extends Error {
+      constructor(kind, message, status) {
+        super(message);
+        this.kind = kind;
+        this.status = status || 0;
+      }
+    }
+    function errMsg(e) {
+      if (e instanceof DbError) return e.message;
+      return "문제가 생겼어요. 잠시 후 다시 시도해 주세요.";
+    }
+
+    async function api(method, path, body) {
+      let res;
+      try {
+        res = await fetch(DB_URL + path, {
+          method,
+          headers: body !== undefined ? { "Content-Type": "application/json" } : undefined,
+          body: body !== undefined ? JSON.stringify(body) : undefined,
+          cache: "no-store"
+        });
+      } catch (e) {
+        setConn("offline");
+        throw new DbError("network", "인터넷 연결이 안 되는 것 같아요. 연결을 확인하고 다시 시도해 주세요.");
+      }
+      if (res.status === 401 || res.status === 403) {
+        setConn("offline");
+        throw new DbError("auth", "온라인 저장소에 접근 권한이 없어요(401). Firebase 규칙 설정이 필요해요.", res.status);
+      }
+      if (!res.ok) {
+        setConn("offline");
+        throw new DbError("http", `온라인 저장소에서 문제가 생겼어요 (HTTP ${res.status}). 잠시 후 다시 시도해 주세요.`, res.status);
+      }
+      setConn("online");
+      const text = await res.text();
+      if (!text || text === "null") return null;
+      try { return JSON.parse(text); } catch (e) { return null; }
+    }
+
+    // ---------- 0-1. Firebase 데이터 도우미 ----------
+    function normalizeCode(v) {
+      return String(v || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10);
+    }
+    function randomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+    function normalizeCapsule(code, data) {
+      return {
+        code,
+        title: data.title || "이름 없는 타임캡슐",
+        owner: data.owner || "익명",
+        openDate: data.openDate || "2027-01-12",
+        pin: data.pin || "",
+        createdAt: Number(data.createdAt) || 0
+      };
+    }
+    async function dbGetCapsule(code) {
+      const data = await api("GET", `/capsules/${code}.json`);
+      if (!data) return null;
+      return normalizeCapsule(code, data);
+    }
+    async function dbGetLetters(code) {
+      const data = await api("GET", `/letters/${code}.json`);
+      if (!data) return [];
+      return Object.entries(data)
+        .filter(([, v]) => v && typeof v.content === "string")
+        .map(([k, v]) => ({
+          key: k,
+          sender: v.sender || "익명 친구",
+          content: v.content,
+          color: v.color || COLORS[0].hex,
+          mood: v.mood || "💌",
+          liked: !!v.liked,
+          createdAt: Number(v.createdAt) || 0
+        }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+    async function dbCreateCapsule(cap) {
+      await api("PUT", `/capsules/${cap.code}.json`, {
+        code: cap.code,
+        title: cap.title,
+        owner: cap.owner,
+        openDate: cap.openDate,
+        pin: cap.pin || "",
+        createdAt: cap.createdAt
+      });
+    }
+    async function dbUpdateCapsule(cap) {
+      await api("PATCH", `/capsules/${cap.code}.json`, {
+        title: cap.title,
+        openDate: cap.openDate,
+        pin: cap.pin || ""
+      });
+    }
+    async function dbDeleteCapsule(code) {
+      await api("DELETE", `/capsules/${code}.json`);
+      await api("DELETE", `/letters/${code}.json`);
+    }
+    async function dbAddLetter(code, letter) {
+      const res = await api("POST", `/letters/${code}.json`, letter);
+      return res && res.name ? res.name : null;
+    }
+    async function dbSetLetterLiked(code, key, liked) {
+      await api("PATCH", `/letters/${code}/${key}.json`, { liked });
+    }
+    async function dbDeleteLetter(code, key) {
+      await api("DELETE", `/letters/${code}/${key}.json`);
+    }
+    async function createUniqueCode() {
+      for (let i = 0; i < 5; i++) {
+        const code = randomCode();
+        const existing = await api("GET", `/capsules/${code}.json`);
+        if (!existing) return code;
+      }
+      throw new DbError("code", "새 코드를 만들지 못했어요. 다시 한 번 눌러 주세요.");
+    }
+
+    // ---------- 0-2. 내 기기 북마크 (stc_my_codes) ----------
+    function getMyCodes() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(KEY_MY_CODES) || "[]");
+        if (!Array.isArray(arr)) return [];
+        return [...new Set(arr.filter((c) => typeof c === "string" && /^[A-Z0-9]{6}$/.test(c)))];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveMyCodes(arr) {
+      const clean = [...new Set((arr || []).filter((c) => typeof c === "string" && /^[A-Z0-9]{6}$/.test(c)))];
+      localStorage.setItem(KEY_MY_CODES, JSON.stringify(clean));
+    }
+    function addMyCode(code) {
+      const arr = getMyCodes();
+      if (!arr.includes(code)) {
+        arr.push(code);
+        saveMyCodes(arr);
+      }
+    }
+    function removeMyCode(code) {
+      saveMyCodes(getMyCodes().filter((c) => c !== code));
+    }
+
+    // ---------- 1. 배경 별 & 눈송이 ----------
     (function makeStars() {
       const box = document.getElementById("stars");
       for (let i = 0; i < 46; i++) {
@@ -963,7 +1256,7 @@
     document.getElementById("snowToggleBtn").addEventListener("click", toggleSnow);
     document.getElementById("snowToggleBtn2").addEventListener("click", toggleSnow);
 
-    // 2. 꽃가루 애니메이션
+    // ---------- 2. 꽃가루 애니메이션 ----------
     function fireConfetti() {
       const canvas = document.getElementById("confettiCanvas");
       const ctx = canvas.getContext("2d");
@@ -1010,13 +1303,7 @@
       requestAnimationFrame(tick);
     }
 
-    // 3. 도우미 함수
-    function randomCode() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let out = "";
-      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
-      return out;
-    }
+    // ---------- 3. 도우미 함수 ----------
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -1024,7 +1311,7 @@
         .replace(/'/g, "&#39;");
     }
     function formatDateKorean(dateStrOrIso) {
-      const d = new Date(dateStrOrIso.length === 10 ? dateStrOrIso + "T00:00:00+09:00" : dateStrOrIso);
+      const d = new Date(String(dateStrOrIso).length === 10 ? dateStrOrIso + "T00:00:00+09:00" : dateStrOrIso);
       if (Number.isNaN(d.getTime())) return dateStrOrIso;
       return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
     }
@@ -1036,45 +1323,11 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
-    }
-    function loadCapsules() {
-      const list = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k.startsWith(KEY_CAP_PREFIX)) {
-          try {
-            const data = JSON.parse(localStorage.getItem(k));
-            if (data && data.id) list.push(data);
-          } catch (e) {}
-        }
-      }
-      list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      return list;
-    }
-    function getCapsule(id) {
-      try { return JSON.parse(localStorage.getItem(KEY_CAP_PREFIX + id)); }
-      catch (e) { return null; }
-    }
-    function loadLetters(capId) {
-      const prefix = `${KEY_LETTER_PREFIX}${capId}_`;
-      const items = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k.startsWith(prefix)) {
-          try {
-            const data = JSON.parse(localStorage.getItem(k));
-            if (data && typeof data.content === "string") items.push({ key: k, ...data });
-          } catch (e) {}
-        }
-      }
-      items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      return items;
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
     }
     function isUnlocked(cap) {
       return Date.now() >= getOpenTimestamp(cap.openDate) || previewMode;
     }
-
     function requirePinIfSet(cap, desc, onPass) {
       if (!cap.pin) { onPass(); return; }
       pinAction = { expected: cap.pin, onPass };
@@ -1082,38 +1335,137 @@
       document.getElementById("pinCheckInput").value = "";
       document.getElementById("pinModal").classList.add("show");
     }
+    async function withBusy(btn, busyText, fn) {
+      const old = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = busyText;
+      try {
+        return await fn();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = old;
+      }
+    }
 
-    // 4. 화면 전환 & 그리기
-    function showHome() {
-      currentCapId = null;
+    function shareUrl(code) {
+      return `${SHARE_BASE}?code=${code}`;
+    }
+    function updateUrlCode(code) {
+      try {
+        const url = new URL(location.href);
+        url.search = "?code=" + encodeURIComponent(code);
+        history.replaceState(null, "", url.toString());
+      } catch (e) {}
+    }
+    function clearUrlCode() {
+      try {
+        const url = new URL(location.href);
+        url.search = "";
+        history.replaceState(null, "", url.toString());
+      } catch (e) {}
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+    async function copyShareLink(silent) {
+      if (!currentCode) return;
+      const url = shareUrl(currentCode);
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(url);
+          ok = true;
+        }
+      } catch (e) { ok = false; }
+      if (!ok) ok = legacyCopy(url);
+      if (!silent) {
+        showToast(ok
+          ? "초대 링크를 복사했어요! 친구에게 붙여넣어 보내세요 💌"
+          : "복사가 안 됐어요. 링크를 길게 눌러 직접 복사해 주세요.");
+      }
+    }
+
+    // ---------- 4. 화면 전환 & 그리기 ----------
+    function showHome(opts) {
+      opts = opts || {};
+      currentCode = null;
+      currentCapsule = null;
+      currentLetters = [];
       previewMode = false;
+      readingKey = null;
       document.getElementById("homeView").style.display = "block";
       document.getElementById("capsuleView").style.display = "none";
-      renderHomeList();
+      if (!opts.keepUrl) clearUrlCode();
+      loadHomeList();
     }
-    function openCapsule(id) {
-      const cap = getCapsule(id);
-      if (!cap) { showToast("해당 캡슐을 찾을 수 없어요."); return; }
-      currentCapId = id;
+
+    function enterCapsule(cap, letters) {
+      currentCode = cap.code;
+      currentCapsule = cap;
+      currentLetters = letters || [];
       previewMode = false;
+      readingKey = null;
       document.getElementById("previewToggleBtn").textContent = "미리보기";
+      document.getElementById("previewToggleBtn").disabled = false;
       document.getElementById("homeView").style.display = "none";
       document.getElementById("capsuleView").style.display = "block";
       renderCapsule();
       window.scrollTo({ top: 0, behavior: "smooth" });
+      updateUrlCode(cap.code);
     }
-    function renderHomeList() {
-      const caps = loadCapsules();
-      document.getElementById("capsuleTotalText").textContent = `${caps.length}개`;
+
+    async function loadHomeList() {
+      const seq = ++homeLoadSeq;
       const box = document.getElementById("capsuleList");
-      if (caps.length === 0) {
-        box.innerHTML = `<div class="empty-state">아직 만든 타임캡슐이 없어요.<br>위 버튼을 눌러 첫 캡슐을 만들어 보세요! 🔒</div>`;
+      const totalEl = document.getElementById("capsuleTotalText");
+      const codes = getMyCodes();
+      if (codes.length === 0) {
+        totalEl.textContent = "0개";
+        box.innerHTML = `<div class="empty-state">아직 만든·방문한 타임캡슐이 없어요.<br>위 버튼을 눌러 첫 캡슐을 만들어 보세요! 🔒</div>`;
+        return;
+      }
+      totalEl.textContent = `${codes.length}개`;
+      box.innerHTML = `<div class="empty-state">온라인에서 불러오는 중…</div>`;
+      const results = await Promise.all(codes.map(async (code) => {
+        try {
+          const [cap, letters] = await Promise.all([dbGetCapsule(code), dbGetLetters(code)]);
+          if (!cap) return { code, missing: true };
+          return { code, capsule: cap, letterCount: letters.length };
+        } catch (e) {
+          return { code, error: e };
+        }
+      }));
+      if (seq !== homeLoadSeq) return;
+      const missing = results.filter((r) => r.missing).map((r) => r.code);
+      if (missing.length) {
+        saveMyCodes(getMyCodes().filter((c) => !missing.includes(c)));
+      }
+      const valid = results
+        .filter((r) => r.capsule)
+        .sort((a, b) => (b.capsule.createdAt || 0) - (a.capsule.createdAt || 0));
+      const errored = results.filter((r) => r.error);
+      totalEl.textContent = `${valid.length}개`;
+      if (valid.length === 0 && errored.length === 0) {
+        box.innerHTML = `<div class="empty-state">아직 만든·방문한 타임캡슐이 없어요.<br>위 버튼을 눌러 첫 캡슐을 만들어 보세요! 🔒</div>`;
         return;
       }
       const list = document.createElement("div");
       list.className = "cap-list";
-      caps.forEach((cap) => {
-        const count = loadLetters(cap.id).length;
+      valid.forEach((it) => {
+        const cap = it.capsule;
         const diff = getOpenTimestamp(cap.openDate) - Date.now();
         const isOpen = diff <= 0;
         const dDay = isOpen ? "열림!" : `D-${Math.ceil(diff / 86400000)}`;
@@ -1123,20 +1475,79 @@
         btn.innerHTML = `
           <div>
             <div class="cap-item-title">${escapeHtml(cap.title)}${lockIcon}</div>
-            <div class="cap-item-meta">${escapeHtml(cap.owner || "익명")} · 편지 ${count}통 · 코드 ${escapeHtml(cap.code)}</div>
+            <div class="cap-item-meta">${escapeHtml(cap.owner || "익명")} · 편지 ${it.letterCount}통 · 코드 ${escapeHtml(cap.code)}</div>
           </div>
           <span class="cap-badge ${isOpen ? "open" : ""}">${dDay}</span>
         `;
-        btn.addEventListener("click", () => openCapsule(cap.id));
+        btn.addEventListener("click", () => openCapsuleByCode(cap.code));
         list.appendChild(btn);
+      });
+      errored.forEach((it) => {
+        const div = document.createElement("div");
+        div.className = "cap-item err";
+        div.innerHTML = `
+          <div>
+            <div class="cap-item-title">불러오지 못한 캡슐 · 코드 ${escapeHtml(it.code)}</div>
+            <div class="cap-item-meta">${escapeHtml(errMsg(it.error))}</div>
+          </div>
+          <span class="cap-badge err">오류</span>
+        `;
+        list.appendChild(div);
       });
       box.innerHTML = "";
       box.appendChild(list);
     }
+
+    async function openCapsuleByCode(rawCode, opts) {
+      opts = opts || {};
+      const code = normalizeCode(rawCode);
+      if (!/^[A-Z0-9]{6}$/.test(code)) {
+        showToast("6자리 캡슐 코드를 입력해 주세요!");
+        return;
+      }
+      try {
+        const [cap, letters] = await Promise.all([dbGetCapsule(code), dbGetLetters(code)]);
+        if (!cap) {
+          showToast(`코드 ${code}의 타임캡슐을 찾을 수 없어요.`);
+          if (opts.fromUrl) clearUrlCode();
+          return;
+        }
+        addMyCode(code);
+        enterCapsule(cap, letters);
+      } catch (e) {
+        showToast(errMsg(e));
+      }
+    }
+
+    async function refreshCurrentCapsule(showFeedback) {
+      if (!currentCode) return;
+      try {
+        const [cap, letters] = await Promise.all([dbGetCapsule(currentCode), dbGetLetters(currentCode)]);
+        if (!cap) {
+          removeMyCode(currentCode);
+          showToast("이 타임캡슐은 삭제되었어요.");
+          showHome();
+          return;
+        }
+        currentCapsule = cap;
+        currentLetters = letters;
+        if (readingKey && !currentLetters.some((l) => l.key === readingKey)) {
+          document.getElementById("readModal").classList.remove("show");
+          readingKey = null;
+        } else if (readingKey) {
+          const item = currentLetters.find((l) => l.key === readingKey);
+          if (item) openReadModal(item);
+        }
+        renderCapsule();
+        if (showFeedback !== false) showToast("최신 편지로 새로고침했어요! ✨");
+      } catch (e) {
+        showToast(errMsg(e));
+      }
+    }
+
     function renderCountdown() {
-      if (!currentCapId) return;
-      const cap = getCapsule(currentCapId);
-      if (!cap) return;
+      if (!currentCapsule) return;
+      const cap = currentCapsule;
       const diff = getOpenTimestamp(cap.openDate) - Date.now();
       const label = document.getElementById("countdownLabel");
       const timerArea = document.getElementById("timerArea");
@@ -1162,6 +1573,7 @@
       document.getElementById("dMins").textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
       document.getElementById("dSecs").textContent = String(totalSec % 60).padStart(2, "0");
     }
+
     function renderJar(letters) {
       const g = document.getElementById("jarLetters");
       g.innerHTML = "";
@@ -1187,15 +1599,18 @@
         g.appendChild(rect);
       }
     }
+
     function renderCapsule() {
-      const cap = getCapsule(currentCapId);
+      const cap = currentCapsule;
       if (!cap) { showHome(); return; }
       document.getElementById("capsuleTitle").textContent = cap.title;
       document.getElementById("capCodeText").textContent = `코드: ${cap.code}`;
       document.getElementById("capPinBadge").style.display = cap.pin ? "inline-flex" : "none";
+      const linkInput = document.getElementById("shareLinkInput");
+      linkInput.value = shareUrl(cap.code);
       renderCountdown();
 
-      const letters = loadLetters(cap.id);
+      const letters = currentLetters;
       renderJar(letters);
       const list = document.getElementById("letterList");
       const open = isUnlocked(cap);
@@ -1213,7 +1628,7 @@
         const heart = item.liked ? "❤️" : "";
         btn.innerHTML = `
           <div class="env-top">
-            <span>${item.mood || "💌"}</span>
+            <span>${escapeHtml(item.mood || "💌")}</span>
             <span class="env-lock ${open ? "open" : ""}">${open ? "열기" : "봉인됨"}</span>
           </div>
           <div>
@@ -1235,6 +1650,7 @@
       list.innerHTML = "";
       list.appendChild(grid);
     }
+
     function initPickers() {
       const cBox = document.getElementById("colorPicker");
       cBox.innerHTML = "";
@@ -1258,6 +1674,7 @@
         mBox.appendChild(b);
       });
     }
+
     function openReadModal(item) {
       readingKey = item.key;
       document.getElementById("readTitle").textContent = `${item.mood || "💌"} ${item.sender || "익명 친구"}의 편지`;
@@ -1270,7 +1687,7 @@
       document.getElementById("readModal").classList.add("show");
     }
 
-    // 백업 저장 / 불러오기
+    // ---------- 5. 백업 저장 / 불러오기 ----------
     function downloadJson(obj, filename) {
       const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1283,52 +1700,104 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    document.getElementById("exportAllBtn").addEventListener("click", () => {
-      const capsules = loadCapsules().map((c) => ({ capsule: c, letters: loadLetters(c.id) }));
-      if (capsules.length === 0) { showToast("백업할 캡슐이 아직 없어요."); return; }
-      downloadJson({ version: 2, capsules }, "secret-time-capsule-backup.json");
-      showToast("전체 백업 파일을 저장했어요!");
+    document.getElementById("exportAllBtn").addEventListener("click", async () => {
+      const codes = getMyCodes();
+      if (codes.length === 0) { showToast("백업할 캡슐이 아직 없어요."); return; }
+      const btn = document.getElementById("exportAllBtn");
+      await withBusy(btn, "백업 준비 중…", async () => {
+        const capsules = [];
+        for (const code of codes) {
+          try {
+            const [cap, letters] = await Promise.all([dbGetCapsule(code), dbGetLetters(code)]);
+            if (cap) capsules.push({ capsule: cap, letters });
+          } catch (e) {}
+        }
+        if (capsules.length === 0) {
+          showToast("온라인에서 캡슐을 불러오지 못해 백업을 만들지 못했어요.");
+          return;
+        }
+        downloadJson({ version: 3, exportedAt: new Date().toISOString(), capsules }, "secret-time-capsule-backup.json");
+        showToast(`캡슐 ${capsules.length}개를 백업 파일로 저장했어요!`);
+      });
     });
+
     document.getElementById("exportOneBtn").addEventListener("click", () => {
-      const cap = getCapsule(currentCapId);
-      if (!cap) return;
-      downloadJson({ version: 2, capsules: [{ capsule: cap, letters: loadLetters(cap.id) }] }, `capsule-${cap.code}.json`);
-      showToast(`${cap.code} 백업 파일을 저장했어요!`);
+      if (!currentCapsule) return;
+      downloadJson(
+        { version: 3, exportedAt: new Date().toISOString(), capsules: [{ capsule: currentCapsule, letters: currentLetters }] },
+        `capsule-${currentCapsule.code}.json`
+      );
+      showToast(`${currentCapsule.code} 백업 파일을 저장했어요!`);
     });
+
     document.getElementById("importFileInput").addEventListener("change", (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
+        let parsed;
         try {
-          const parsed = JSON.parse(String(reader.result));
+          parsed = JSON.parse(String(reader.result));
           if (!parsed || !Array.isArray(parsed.capsules)) throw new Error("bad");
-          let added = 0;
-          parsed.capsules.forEach((entry) => {
-            if (!entry.capsule || !entry.capsule.id) return;
-            localStorage.setItem(KEY_CAP_PREFIX + entry.capsule.id, JSON.stringify(entry.capsule));
-            if (Array.isArray(entry.letters)) {
-              entry.letters.forEach((l) => {
-                const { key, ...rest } = l;
-                const targetKey = key && key.startsWith(KEY_LETTER_PREFIX)
-                  ? key
-                  : `${KEY_LETTER_PREFIX}${entry.capsule.id}_${Date.now()}_${Math.floor(Math.random() * 999)}`;
-                localStorage.setItem(targetKey, JSON.stringify(rest));
-              });
-            }
-            added++;
-          });
-          renderHomeList();
-          showToast(`캡슐 ${added}개를 불러왔어요!`);
         } catch (err) {
           showToast("올바른 백업 파일이 아니에요.");
+          e.target.value = "";
+          return;
+        }
+        showToast("백업을 온라인으로 옮기는 중…");
+        let added = 0;
+        let failed = 0;
+        for (const entry of parsed.capsules) {
+          const c = entry && entry.capsule ? entry.capsule : null;
+          if (!c) continue;
+          const code = normalizeCode(c.code);
+          if (!/^[A-Z0-9]{6}$/.test(code)) continue;
+          const rawDate = String(c.openDate || "");
+          const cap = {
+            code,
+            title: String(c.title || "이름 없는 타임캡슐").slice(0, 24),
+            owner: String(c.owner || "익명").slice(0, 16),
+            openDate: /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : "2027-01-12",
+            pin: /^\d{4}$/.test(String(c.pin || "")) ? String(c.pin) : "",
+            createdAt: Number(c.createdAt) || Date.now()
+          };
+          try {
+            await dbCreateCapsule(cap);
+            const letters = Array.isArray(entry.letters) ? entry.letters : [];
+            let idx = 0;
+            for (const l of letters) {
+              if (!l || typeof l.content !== "string") continue;
+              idx++;
+              const rawKey = String(l.key || l.pushId || "");
+              const pid = /^[A-Za-z0-9_-]{1,80}$/.test(rawKey) ? rawKey : `imp_${Date.now()}_${idx}`;
+              const letter = {
+                sender: String(l.sender || "익명 친구").slice(0, 20),
+                content: String(l.content),
+                color: typeof l.color === "string" ? l.color : COLORS[0].hex,
+                mood: typeof l.mood === "string" ? l.mood : "💌",
+                liked: !!l.liked,
+                createdAt: Number(l.createdAt) || Date.now()
+              };
+              await api("PUT", `/letters/${code}/${pid}.json`, letter);
+            }
+            addMyCode(code);
+            added++;
+          } catch (err) {
+            failed++;
+          }
         }
         e.target.value = "";
+        if (added > 0) {
+          showToast(failed ? `캡슐 ${added}개를 옮겼어요 (${failed}개는 실패).` : `캡슐 ${added}개를 온라인에 불러왔어요!`);
+          loadHomeList();
+        } else {
+          showToast("옮길 수 있는 캡슐이 없거나 불러오지 못했어요.");
+        }
       };
       reader.readAsText(file);
     });
 
-    // 이벤트 연결
+    // ---------- 6. 이벤트 연결 ----------
     document.getElementById("heroJar").addEventListener("click", () => {
       const jar = document.getElementById("heroJar");
       jar.classList.remove("shake"); void jar.offsetWidth; jar.classList.add("shake");
@@ -1337,6 +1806,7 @@
     });
     document.getElementById("guideBtn").addEventListener("click", () => document.getElementById("guideModal").classList.add("show"));
     document.getElementById("closeGuideBtn").addEventListener("click", () => document.getElementById("guideModal").classList.remove("show"));
+    document.getElementById("homeRefreshBtn").addEventListener("click", () => { loadHomeList(); });
 
     document.getElementById("openCreateBtn").addEventListener("click", () => {
       document.getElementById("newCapTitle").value = "";
@@ -1346,19 +1816,27 @@
       document.getElementById("createModal").classList.add("show");
     });
     document.getElementById("closeCreateBtn").addEventListener("click", () => document.getElementById("createModal").classList.remove("show"));
-    document.getElementById("confirmCreateBtn").addEventListener("click", () => {
+    document.getElementById("confirmCreateBtn").addEventListener("click", async () => {
       const title = document.getElementById("newCapTitle").value.trim();
       const owner = document.getElementById("newCapOwner").value.trim() || "익명";
       const openDate = document.getElementById("newCapDate").value || "2027-01-12";
       const pin = document.getElementById("newCapPin").value.trim();
       if (!title) { showToast("캡슐 이름을 적어 주세요!"); return; }
       if (pin && !/^\d{4}$/.test(pin)) { showToast("비밀번호는 숫자 4자리로 적어 주세요!"); return; }
-      const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-      const cap = { id, code: randomCode(), title, owner, openDate, pin: pin || "", createdAt: Date.now() };
-      localStorage.setItem(KEY_CAP_PREFIX + id, JSON.stringify(cap));
-      document.getElementById("createModal").classList.remove("show");
-      showToast(`캡슐 완성! 코드: ${cap.code}`);
-      openCapsule(id);
+      const btn = document.getElementById("confirmCreateBtn");
+      await withBusy(btn, "만드는 중…", async () => {
+        try {
+          const code = await createUniqueCode();
+          const cap = { code, title, owner, openDate, pin: pin || "", createdAt: Date.now() };
+          await dbCreateCapsule(cap);
+          addMyCode(code);
+          document.getElementById("createModal").classList.remove("show");
+          showToast(`캡슐 완성! 코드: ${cap.code}`);
+          enterCapsule(cap, []);
+        } catch (e) {
+          showToast(errMsg(e));
+        }
+      });
     });
 
     document.getElementById("closePinBtn").addEventListener("click", () => {
@@ -1380,22 +1858,64 @@
       document.getElementById("codeModal").classList.add("show");
     });
     document.getElementById("closeCodeBtn").addEventListener("click", () => document.getElementById("codeModal").classList.remove("show"));
-    document.getElementById("confirmCodeBtn").addEventListener("click", () => {
-      const code = document.getElementById("findCodeInput").value.trim().toUpperCase();
-      if (!code) { showToast("코드를 입력해 주세요!"); return; }
-      const found = loadCapsules().find((c) => c.code === code);
-      if (!found) { showToast("이 기기에서 그 코드를 찾지 못했어요."); return; }
-      document.getElementById("codeModal").classList.remove("show");
-      openCapsule(found.id);
+    document.getElementById("confirmCodeBtn").addEventListener("click", async () => {
+      const code = normalizeCode(document.getElementById("findCodeInput").value);
+      if (code.length !== 6) { showToast("6자리 코드를 입력해 주세요!"); return; }
+      const btn = document.getElementById("confirmCodeBtn");
+      await withBusy(btn, "찾는 중…", async () => {
+        try {
+          const cap = await dbGetCapsule(code);
+          if (!cap) { showToast(`코드 ${code}의 타임캡슐을 찾을 수 없어요.`); return; }
+          const letters = await dbGetLetters(code);
+          addMyCode(code);
+          document.getElementById("codeModal").classList.remove("show");
+          enterCapsule(cap, letters);
+        } catch (e) {
+          showToast(errMsg(e));
+        }
+      });
     });
 
-    document.getElementById("backHomeBtn").addEventListener("click", showHome);
+    document.getElementById("backHomeBtn").addEventListener("click", () => showHome());
     document.getElementById("jarWrap").addEventListener("click", () => {
-      if (!currentCapId) return;
+      if (!currentCode) return;
       const jar = document.getElementById("jarWrap");
       jar.classList.remove("shake"); void jar.offsetWidth; jar.classList.add("shake");
-      const count = loadLetters(currentCapId).length;
+      const count = currentLetters.length;
       showToast(count > 0 ? `${count}통의 편지가 봉인돼 있어요!` : "첫 편지를 넣어 보세요!");
+    });
+
+    // 초대 링크 복사 / 공유
+    const shareLinkInput = document.getElementById("shareLinkInput");
+    shareLinkInput.addEventListener("focus", () => shareLinkInput.select());
+    shareLinkInput.addEventListener("click", () => { shareLinkInput.select(); copyShareLink(); });
+    document.getElementById("copyLinkBtn").addEventListener("click", () => copyShareLink());
+    (function initShareSupport() {
+      const btn = document.getElementById("shareLinkBtn");
+      if (typeof navigator.share !== "function") {
+        btn.style.display = "none";
+        return;
+      }
+      btn.addEventListener("click", async () => {
+        if (!currentCode || !currentCapsule) return;
+        const url = shareUrl(currentCode);
+        try {
+          await navigator.share({
+            title: `비밀의 타임캡슐 · ${currentCapsule.title}`,
+            text: `「${currentCapsule.title}」 타임캡슐에 초대해요! 링크를 누르면 바로 들어와요 💌`,
+            url
+          });
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+          copyShareLink();
+        }
+      });
+    })();
+
+    // 새로고침
+    document.getElementById("refreshCapBtn").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      await withBusy(btn, "불러오는 중…", () => refreshCurrentCapsule(true));
     });
 
     document.getElementById("writeBtn").addEventListener("click", () => {
@@ -1405,108 +1925,187 @@
       document.getElementById("writeModal").classList.add("show");
     });
     document.getElementById("closeWriteBtn").addEventListener("click", () => document.getElementById("writeModal").classList.remove("show"));
-    document.getElementById("saveLetterBtn").addEventListener("click", () => {
-      if (!currentCapId) return;
+    document.getElementById("saveLetterBtn").addEventListener("click", async () => {
+      if (!currentCode) return;
       const sender = document.getElementById("senderInput").value.trim() || "익명 친구";
       const content = document.getElementById("contentInput").value.trim();
       if (!content) { showToast("편지 내용을 한 줄이라도 적어 주세요!"); return; }
-      const lid = Date.now() + "_" + Math.floor(Math.random() * 1000);
-      const data = { sender, content, color: selectedColor, mood: selectedMood, liked: false, createdAt: Date.now() };
-      localStorage.setItem(`${KEY_LETTER_PREFIX}${currentCapId}_${lid}`, JSON.stringify(data));
-      document.getElementById("writeModal").classList.remove("show");
-      renderCapsule();
-      const jar = document.getElementById("jarWrap");
-      jar.classList.remove("shake"); void jar.offsetWidth; jar.classList.add("shake");
-      showToast("타임캡슐에 편지를 봉인했어요! 🔒");
+      const btn = document.getElementById("saveLetterBtn");
+      await withBusy(btn, "봉인하는 중…", async () => {
+        try {
+          const letter = { sender, content, color: selectedColor, mood: selectedMood, liked: false, createdAt: Date.now() };
+          const key = await dbAddLetter(currentCode, letter);
+          try {
+            currentLetters = await dbGetLetters(currentCode);
+          } catch (e2) {
+            if (key) currentLetters.unshift({ key, ...letter });
+            currentLetters.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          }
+          document.getElementById("writeModal").classList.remove("show");
+          renderCapsule();
+          const jar = document.getElementById("jarWrap");
+          jar.classList.remove("shake"); void jar.offsetWidth; jar.classList.add("shake");
+          showToast("타임캡슐에 편지를 봉인했어요! 🔒");
+        } catch (e) {
+          showToast(errMsg(e));
+        }
+      });
     });
 
-    document.getElementById("heartBtn").addEventListener("click", () => {
-      if (!readingKey) return;
+    document.getElementById("heartBtn").addEventListener("click", async () => {
+      if (!readingKey || !currentCode) return;
+      const item = currentLetters.find((l) => l.key === readingKey);
+      if (!item) return;
+      const btn = document.getElementById("heartBtn");
+      const next = !item.liked;
+      btn.disabled = true;
       try {
-        const data = JSON.parse(localStorage.getItem(readingKey));
-        if (!data) return;
-        data.liked = !data.liked;
-        localStorage.setItem(readingKey, JSON.stringify(data));
-        const hb = document.getElementById("heartBtn");
-        hb.classList.toggle("liked", data.liked);
-        hb.textContent = data.liked ? "❤️ 마음 저장됨!" : "🤍 감동이에요";
-        if (data.liked) fireConfetti();
+        await dbSetLetterLiked(currentCode, item.key, next);
+        item.liked = next;
+        btn.classList.toggle("liked", next);
+        btn.textContent = next ? "❤️ 마음 저장됨!" : "🤍 감동이에요";
+        if (next) fireConfetti();
         renderCapsule();
-      } catch (e) {}
+      } catch (e) {
+        showToast(errMsg(e));
+      } finally {
+        btn.disabled = false;
+      }
     });
     document.getElementById("closeReadBtn").addEventListener("click", () => {
       document.getElementById("readModal").classList.remove("show");
       readingKey = null;
     });
-    document.getElementById("deleteLetterBtn").addEventListener("click", () => {
-      if (readingKey) {
-        localStorage.removeItem(readingKey);
-        document.getElementById("readModal").classList.remove("show");
-        readingKey = null;
-        renderCapsule();
-        showToast("편지를 지웠어요.");
-      }
+    document.getElementById("deleteLetterBtn").addEventListener("click", async () => {
+      if (!readingKey || !currentCode) return;
+      const key = readingKey;
+      const btn = document.getElementById("deleteLetterBtn");
+      await withBusy(btn, "지우는 중…", async () => {
+        try {
+          await dbDeleteLetter(currentCode, key);
+          currentLetters = currentLetters.filter((l) => l.key !== key);
+          document.getElementById("readModal").classList.remove("show");
+          readingKey = null;
+          renderCapsule();
+          showToast("편지를 지웠어요.");
+        } catch (e) {
+          showToast(errMsg(e));
+        }
+      });
     });
 
-    document.getElementById("previewToggleBtn").addEventListener("click", (e) => {
-      const cap = getCapsule(currentCapId);
+    document.getElementById("previewToggleBtn").addEventListener("click", () => {
+      const cap = currentCapsule;
       if (!cap) return;
+      const btn = document.getElementById("previewToggleBtn");
       if (previewMode) {
         previewMode = false;
-        e.target.textContent = "미리보기";
+        btn.textContent = "미리보기";
         renderCapsule();
         showToast("다시 봉인 상태로 돌렸어요.");
         return;
       }
       requirePinIfSet(cap, "미리보기를 켜려면 4자리 비밀번호를 입력해 주세요.", () => {
         previewMode = true;
-        e.target.textContent = "미리보기 끄기";
+        btn.textContent = "미리보기 끄기";
         renderCapsule();
         showToast("테스트용 미리보기를 켰어요!");
       });
     });
 
+    function resetDeleteCapBtn() {
+      deleteCapArmed = false;
+      clearTimeout(deleteCapTimer);
+      const b = document.getElementById("deleteCapBtn");
+      if (b) b.textContent = "캡슐 삭제";
+    }
+
     document.getElementById("capSettingsBtn").addEventListener("click", () => {
-      const cap = getCapsule(currentCapId);
+      const cap = currentCapsule;
       if (!cap) return;
       requirePinIfSet(cap, "설정을 열려면 4자리 비밀번호를 입력해 주세요.", () => {
         document.getElementById("editCapTitle").value = cap.title;
         document.getElementById("editCapDate").value = cap.openDate;
         document.getElementById("editCapPin").value = cap.pin || "";
+        resetDeleteCapBtn();
         document.getElementById("settingsModal").classList.add("show");
       });
     });
-    document.getElementById("closeSettingsBtn").addEventListener("click", () => document.getElementById("settingsModal").classList.remove("show"));
-    document.getElementById("saveSettingsBtn").addEventListener("click", () => {
-      const cap = getCapsule(currentCapId);
-      if (!cap) return;
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => {
+      document.getElementById("settingsModal").classList.remove("show");
+      resetDeleteCapBtn();
+    });
+    document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
+      const cap = currentCapsule;
+      if (!cap || !currentCode) return;
       const pin = document.getElementById("editCapPin").value.trim();
       if (pin && !/^\d{4}$/.test(pin)) { showToast("비밀번호는 숫자 4자리로 적어 주세요!"); return; }
-      cap.title = document.getElementById("editCapTitle").value.trim() || cap.title;
-      cap.openDate = document.getElementById("editCapDate").value || cap.openDate;
-      cap.pin = pin || "";
-      localStorage.setItem(KEY_CAP_PREFIX + cap.id, JSON.stringify(cap));
-      document.getElementById("settingsModal").classList.remove("show");
-      renderCapsule();
-      showToast("설정을 저장했어요!");
+      const newTitle = document.getElementById("editCapTitle").value.trim() || cap.title;
+      const newDate = document.getElementById("editCapDate").value || cap.openDate;
+      const btn = document.getElementById("saveSettingsBtn");
+      await withBusy(btn, "저장 중…", async () => {
+        try {
+          const updated = { ...cap, title: newTitle, openDate: newDate, pin: pin || "" };
+          await dbUpdateCapsule(updated);
+          currentCapsule = updated;
+          document.getElementById("settingsModal").classList.remove("show");
+          renderCapsule();
+          showToast("설정을 저장했어요! 친구들에게도 바로 반영돼요.");
+        } catch (e) {
+          showToast(errMsg(e));
+        }
+      });
     });
-    document.getElementById("deleteCapBtn").addEventListener("click", () => {
-      if (!currentCapId) return;
-      const prefix = `${KEY_LETTER_PREFIX}${currentCapId}_`;
-      const keysToRemove = [];
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k && k.startsWith(prefix)) keysToRemove.push(k);
+    document.getElementById("deleteCapBtn").addEventListener("click", async () => {
+      if (!currentCode) return;
+      const btn = document.getElementById("deleteCapBtn");
+      if (!deleteCapArmed) {
+        deleteCapArmed = true;
+        btn.textContent = "한 번 더 누르면 삭제!";
+        deleteCapTimer = setTimeout(resetDeleteCapBtn, 4000);
+        return;
       }
-      keysToRemove.forEach((k) => localStorage.removeItem(k));
-      localStorage.removeItem(KEY_CAP_PREFIX + currentCapId);
-      document.getElementById("settingsModal").classList.remove("show");
-      showToast("타임캡슐을 삭제했어요.");
-      showHome();
+      resetDeleteCapBtn();
+      const code = currentCode;
+      await withBusy(btn, "삭제 중…", async () => {
+        try {
+          await dbDeleteCapsule(code);
+          removeMyCode(code);
+          document.getElementById("settingsModal").classList.remove("show");
+          showToast("타임캡슐을 삭제했어요.");
+          showHome();
+        } catch (e) {
+          showToast(errMsg(e));
+        }
+      });
     });
 
-    renderSnow();
-    showHome();
+    // ---------- 7. 시작 ----------
+    async function pingDb() {
+      try {
+        await api("GET", "/capsules.json?shallow=true");
+      } catch (e) {
+        showToast(errMsg(e));
+      }
+    }
+
+    async function initApp() {
+      setConn("checking");
+      renderSnow();
+      const params = new URLSearchParams(location.search);
+      const urlCode = normalizeCode(params.get("code"));
+      await Promise.all([pingDb(), loadHomeList()]);
+      if (urlCode) {
+        if (/^[A-Z0-9]{6}$/.test(urlCode)) {
+          await openCapsuleByCode(urlCode, { fromUrl: true });
+        } else {
+          showToast("초대 링크의 코드가 올바르지 않아요.");
+          clearUrlCode();
+        }
+      }
+    }
+
+    initApp();
     setInterval(renderCountdown, 1000);
   </script>
 </body>

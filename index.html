@@ -720,6 +720,288 @@
       color: rgba(200, 210, 240, 0.65);
       margin-top: 8px;
     }
+
+    /* ================= v4: 보관함 선반 · 이스터에그 · 친구 그룹 · 꾸미기 ================= */
+    :root {
+      --shelf-night: radial-gradient(circle at 15% 25%, #fff 0 1.4px, transparent 2px), radial-gradient(circle at 32% 68%, rgba(255,255,255,0.8) 0 1.2px, transparent 1.8px), radial-gradient(circle at 47% 20%, #fff 0 1.6px, transparent 2.2px), radial-gradient(circle at 63% 55%, rgba(255,255,255,0.8) 0 1.2px, transparent 1.8px), radial-gradient(circle at 80% 28%, #fff 0 1.5px, transparent 2.1px), radial-gradient(circle at 92% 72%, rgba(255,255,255,0.85) 0 1.3px, transparent 1.9px), linear-gradient(180deg, #0f1735 0%, #1f2b5a 58%, #35467c 100%);
+      --shelf-forest: radial-gradient(circle at 18% 22%, rgba(255,255,255,0.9) 0 2px, transparent 2.7px), radial-gradient(circle at 36% 58%, rgba(255,255,255,0.75) 0 1.6px, transparent 2.3px), radial-gradient(circle at 55% 30%, rgba(255,255,255,0.9) 0 2.2px, transparent 2.9px), radial-gradient(circle at 72% 64%, rgba(255,255,255,0.75) 0 1.7px, transparent 2.4px), radial-gradient(circle at 88% 36%, rgba(255,255,255,0.85) 0 2px, transparent 2.7px), linear-gradient(180deg, #0c2a2f 0%, #164a4c 55%, #2c6f5c 100%);
+      --shelf-pink: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.9) 0 2px, transparent 2.7px), radial-gradient(circle at 45% 60%, rgba(255,255,255,0.7) 0 1.6px, transparent 2.3px), radial-gradient(circle at 68% 26%, rgba(255,255,255,0.9) 0 2.1px, transparent 2.8px), radial-gradient(circle at 86% 60%, rgba(255,255,255,0.75) 0 1.7px, transparent 2.4px), linear-gradient(180deg, #ffd3e8 0%, #f0b4f0 48%, #b8a2ff 100%);
+      --shelf-mint: radial-gradient(60% 55% at 25% 8%, rgba(122,255,208,0.68), transparent 68%), radial-gradient(55% 50% at 80% 14%, rgba(126,196,255,0.55), transparent 68%), radial-gradient(45% 45% at 55% 0%, rgba(190,255,238,0.45), transparent 70%), linear-gradient(180deg, #04242d 0%, #0c4a48 55%, #1c7468 100%);
+      --shelf-sunset: radial-gradient(circle at 74% 74%, rgba(255,240,186,0.95) 0 9%, rgba(255,220,150,0.4) 10% 18%, transparent 19%), linear-gradient(180deg, #2b2557 0%, #6a3a78 34%, #d96e88 66%, #ffb066 100%);
+    }
+
+    .shelf-stage {
+      position: relative;
+      border-radius: 22px;
+      padding: 14px 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.16), 0 12px 26px rgba(8, 11, 28, 0.32);
+      margin-bottom: 12px;
+    }
+    .shelf-stage.theme-night { background: var(--shelf-night); }
+    .shelf-stage.theme-forest { background: var(--shelf-forest); }
+    .shelf-stage.theme-pink { background: var(--shelf-pink); }
+    .shelf-stage.theme-mint { background: var(--shelf-mint); }
+    .shelf-stage.theme-sunset { background: var(--shelf-sunset); }
+    .shelf-tier + .shelf-tier { margin-top: 8px; }
+    .shelf-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .shelf-slot {
+      position: relative;
+      height: 60px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      border-radius: 12px;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .shelf-slot:active { transform: scale(0.94); }
+    .shelf-slot.active-slot { background: rgba(255, 255, 255, 0.14); }
+    .shelf-slot.move-from { box-shadow: inset 0 0 0 2px #ffd97d; background: rgba(255, 217, 125, 0.16); }
+    .shelf-slot .slot-item {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-size: 30px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.3));
+      pointer-events: none;
+    }
+    .shelf-slot .slot-item svg { width: 46px; height: 54px; display: block; }
+    .slot-item.wiggle,
+    .doll-chip svg.wiggle,
+    .doll-chip.wiggle { animation: wiggle 0.55s ease; }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      20% { transform: rotate(-9deg) translateY(-3px); }
+      40% { transform: rotate(9deg) translateY(0); }
+      60% { transform: rotate(-6deg) translateY(-2px); }
+      80% { transform: rotate(5deg) translateY(0); }
+    }
+    .shelf-slot .slot-remove {
+      position: absolute;
+      top: 0;
+      right: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #e05a5f;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 20px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      z-index: 2;
+    }
+    .shelf-board { height: 11px; border-radius: 8px; margin-top: 2px; position: relative; }
+    .shelf-board.style-wood { background: linear-gradient(180deg, #e0aa70 0%, #b2733f 55%, #8a5528 100%); box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 4px 8px rgba(0,0,0,0.28); }
+    .shelf-board.style-snow { background: linear-gradient(180deg, #ffffff 0%, #e3eeff 60%, #b7cdf0 100%); box-shadow: inset 0 2px 0 #fff, 0 4px 8px rgba(0,0,0,0.22); }
+    .shelf-board.style-pink { background: linear-gradient(180deg, #ffe0ee 0%, #ffa6cb 58%, #e77ba7 100%); box-shadow: inset 0 2px 0 rgba(255,255,255,0.55), 0 4px 8px rgba(0,0,0,0.22); }
+    .shelf-board.style-crystal { background: linear-gradient(90deg, rgba(214,240,255,0.92) 0%, rgba(255,255,255,0.62) 35%, rgba(190,226,255,0.92) 65%, rgba(232,248,255,0.85) 100%); border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 0 12px rgba(170,220,255,0.55), 0 4px 8px rgba(0,0,0,0.2); }
+
+    .speech-bubble {
+      position: absolute;
+      bottom: calc(100% + 4px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fffdf7;
+      color: #2a241d;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      padding: 5px 9px;
+      border-radius: 12px;
+      width: max-content;
+      max-width: 150px;
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+      z-index: 8;
+      pointer-events: none;
+      animation: bubblePop 0.2s ease;
+    }
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 5px solid transparent;
+      border-top-color: #fffdf7;
+    }
+    @keyframes bubblePop {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .shelf-slot[data-slot="0"] .speech-bubble, .shelf-slot[data-slot="4"] .speech-bubble { left: 0; transform: none; }
+    .shelf-slot[data-slot="0"] .speech-bubble::after, .shelf-slot[data-slot="4"] .speech-bubble::after { left: 18px; transform: none; }
+    .shelf-slot[data-slot="3"] .speech-bubble, .shelf-slot[data-slot="7"] .speech-bubble { left: auto; right: 0; transform: none; }
+    .shelf-slot[data-slot="3"] .speech-bubble::after, .shelf-slot[data-slot="7"] .speech-bubble::after { left: auto; right: 14px; transform: none; }
+    .doll-chip:first-child .speech-bubble { left: 0; transform: none; }
+    .doll-chip:first-child .speech-bubble::after { left: 22px; transform: none; }
+
+    /* 이스터에그 진행 게이지 & 인형 친구들 */
+    .egg-box {
+      background: rgba(14, 20, 44, 0.34);
+      border-radius: 16px;
+      padding: 12px 13px;
+      margin-top: 2px;
+    }
+    .egg-progress-text { font-size: 13px; color: var(--text-sub); line-height: 1.5; margin-bottom: 8px; }
+    .egg-progress-text strong { color: #ffe8a3; }
+    .egg-gauge { height: 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); overflow: hidden; margin-bottom: 10px; }
+    .egg-gauge-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, #9ee7ff 0%, #ffd97d 100%); transition: width 0.4s ease; }
+    .egg-dolls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .doll-chip {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 8px 10px 6px;
+      min-height: 0;
+      color: #fff;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .doll-chip svg { width: 42px; height: 48px; display: block; }
+    .doll-chip:active { transform: scale(0.95); }
+    .charm-chip { flex-direction: row; padding: 8px 12px; font-size: 12px; min-height: 48px; }
+    .charm-chip .charm-emoji { font-size: 20px; }
+    .egg-sub { opacity: 0.85; }
+
+    /* 친구 그룹 */
+    .group-btns { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .group-btns .ghost-btn { flex: 1; min-width: 140px; min-height: 44px; font-size: 13.5px; border-radius: 14px; }
+    .group-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(14, 20, 44, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .group-card:active { transform: scale(0.98); }
+    .member-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .member-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 99px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .member-chip .me-tag {
+      font-size: 10px;
+      background: rgba(255, 217, 125, 0.28);
+      color: #ffe8a3;
+      border-radius: 99px;
+      padding: 1px 6px;
+    }
+    .lock-panel { text-align: center; }
+    .lock-icon { font-size: 46px; line-height: 1; margin-bottom: 8px; }
+    .lock-panel h2 { font-family: Jua, Pretendard, sans-serif; font-size: 22px; font-weight: 400; margin: 0 0 6px; }
+    .lock-sub { font-size: 13.5px; color: var(--text-sub); line-height: 1.55; margin: 0 0 12px; }
+    .lock-info { font-size: 12.5px; color: #ffe8a3; background: rgba(14, 20, 44, 0.4); border-radius: 14px; padding: 9px 12px; margin-bottom: 14px; }
+    .locked-fields { text-align: left; margin-top: 4px; }
+    .locked-fields label { color: var(--text-sub); }
+    .confirm-inline { background: rgba(255, 120, 120, 0.12); border: 1px solid rgba(255, 140, 140, 0.45); border-radius: 16px; padding: 12px 14px; margin-top: 12px; text-align: left; }
+    .confirm-inline p { margin: 0 0 8px; font-size: 13px; color: #ffd2d2; line-height: 1.5; font-weight: 600; }
+    .confirm-inline .modal-actions { margin-top: 8px; }
+    .confirm-inline .btn-cancel { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .confirm-inline .btn-danger-solid { background: #e05a5f; color: #fff; }
+
+    /* 꾸미기 모달 */
+    .decor-modal { max-width: 480px; }
+    .decor-label { font-size: 13px; font-weight: 800; color: #5a4c3c; margin: 12px 0 6px; }
+    .decor-sub { font-weight: 600; font-size: 11.5px; color: #8a7a66; margin-left: 4px; }
+    .theme-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .theme-swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      min-height: 0;
+      border-radius: 12px;
+      background: #f2eadc;
+      border: 2px solid transparent;
+      color: #4b4136;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    .theme-swatch .sw-dot { width: 100%; height: 30px; border-radius: 8px; border: 1px solid rgba(0, 0, 0, 0.12); display: block; }
+    .theme-swatch .sw-night { background: var(--shelf-night); }
+    .theme-swatch .sw-forest { background: var(--shelf-forest); }
+    .theme-swatch .sw-pink { background: var(--shelf-pink); }
+    .theme-swatch .sw-mint { background: var(--shelf-mint); }
+    .theme-swatch .sw-sunset { background: var(--shelf-sunset); }
+    .theme-swatch.active { border-color: #7c89d9; background: #e9e6ff; }
+    .style-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .style-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 4px;
+      min-height: 0;
+      border-radius: 12px;
+      background: #f2eadc;
+      border: 2px solid transparent;
+      color: #4b4136;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    .style-btn .style-bar { width: 100%; height: 12px; margin-top: 0; display: block; }
+    .style-btn.active { border-color: #7c89d9; background: #e9e6ff; }
+    .palette-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .palette-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 4px;
+      min-height: 58px;
+      border-radius: 12px;
+      background: #f2eadc;
+      border: 2px solid transparent;
+      color: #4b4136;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+    .palette-btn .pal-visual { font-size: 24px; line-height: 1; display: flex; align-items: flex-end; justify-content: center; height: 30px; }
+    .palette-btn .pal-visual svg { width: 28px; height: 32px; display: block; }
+    .palette-btn.selected { border-color: #7c89d9; background: #e9e6ff; box-shadow: 0 0 0 3px rgba(124, 137, 217, 0.2); }
+    .palette-empty { grid-column: 1 / -1; font-size: 12px; color: #8a7a66; background: #f7f1e6; border-radius: 12px; padding: 10px 12px; line-height: 1.5; }
+    #decorShelf { margin-bottom: 4px; }
+    .decor-modal .modal-actions .btn-danger { background: #ffe3e3; color: #9e2a2b; }
   </style>
 </head>
 <body>
@@ -732,7 +1014,7 @@
     <div id="homeView">
       <div class="topbar">
         <div class="top-left">
-          <span class="brand">🔒 비밀의 타임캡슐 v3</span>
+          <span class="brand">🔒 비밀의 타임캡슐 v4</span>
           <span class="conn-badge checking" data-conn-badge>🟡 연결 확인 중…</span>
         </div>
         <div class="top-actions">
@@ -742,7 +1024,7 @@
       </div>
 
       <section class="panel hero">
-        <div class="hero-badge">v3 온라인 실시간 · 친구와 함께</div>
+        <div class="hero-badge">v4 그룹 · 이스터에그 · 보관함 꾸미기</div>
         <h1>비밀의 타임캡슐</h1>
         <p>정한 날까지 꽁꽁 봉인해 두고,<br>그날 꽃가루와 함께 마음을 열어 보세요.</p>
 
@@ -783,6 +1065,25 @@
         </div>
       </section>
 
+      <!-- 내 보관함 선반 (꾸미기 + 이스터에그 인형) -->
+      <section class="panel" id="shelfPanel">
+        <div class="section-head">
+          <h2>🎁 내 보관함 선반</h2>
+          <div class="section-right">
+            <button class="ghost-btn sm" id="openDecorBtn">🎨 보관함 꾸미기</button>
+          </div>
+        </div>
+        <div id="homeShelf" class="shelf-stage theme-night"></div>
+        <div class="egg-box">
+          <div class="egg-progress-text" id="eggProgressText"></div>
+          <div class="egg-gauge"><div class="egg-gauge-fill" id="eggGaugeFill"></div></div>
+          <div class="egg-dolls" id="eggDolls"></div>
+        </div>
+        <div class="hint-box">
+          <strong>☃️ 이스터에그:</strong> 내가 만든 타임캡슐이 <strong>10개</strong>가 될 때마다 귀여운 인형 친구가 보관함 선반에 나타나요! 선반 위 인형을 눌러 보세요 ⛄
+        </div>
+      </section>
+
       <section class="panel">
         <div class="section-head">
           <h2>만든·방문한 타임캡슐</h2>
@@ -798,9 +1099,22 @@
           <input id="importFileInput" type="file" accept=".json,application/json" style="display:none;" />
         </div>
         <div class="hint-box">
-          <strong>v3 새로워진 점:</strong> 🌐 온라인 실시간 연결 · 🔗 친구 초대 링크 공유 · ↻ 새로고침으로 친구가 방금 남긴 편지 확인!<br>
-          <span style="opacity:0.85;">❄️ 눈 내리는 밤하늘 · 🔐 4자리 비밀번호 잠금 · 🎆 꽃가루 · ❤️ 하트 리액션 · 📦 JSON 백업은 그대로예요.</span>
+          <strong>v4 새로워진 점:</strong> 👥 친구 그룹(우리끼리만 보기) · ☃️ 10개 단위 이스터에그 인형 · 🎨 보관함 꾸미기!<br>
+          <span style="opacity:0.85;">🌐 온라인 실시간 연결 · 🔗 초대 링크 공유 · ↻ 새로고침 · ❄️ 눈 내리는 밤하늘 · 🔐 4자리 비밀번호 · 🎆 꽃가루 · ❤️ 하트 리액션 · 📦 JSON 백업도 그대로예요.</span>
         </div>
+      </section>
+
+      <!-- 친구 그룹 -->
+      <section class="panel" id="groupPanel">
+        <div class="section-head">
+          <h2>👥 친구 그룹</h2>
+          <span class="small-text">우리끼리만 보는 비밀 공간</span>
+        </div>
+        <div class="group-btns">
+          <button class="ghost-btn" id="openCreateGroupBtn" type="button">➕ 새 그룹 만들기</button>
+          <button class="ghost-btn" id="openJoinGroupBtn" type="button">🔑 그룹 코드로 들어가기</button>
+        </div>
+        <div id="groupList"></div>
       </section>
     </div>
 
@@ -822,9 +1136,10 @@
         <div class="pill-row">
           <div class="cap-code-pill" id="capCodeText">코드: ------</div>
           <div class="pin-pill" id="capPinBadge" style="display:none;">🔐 비밀번호 잠금</div>
+          <div class="pin-pill" id="capGroupBadge" style="display:none;">👥 그룹 전용</div>
         </div>
         <div class="share-box">
-          <div class="share-label">🔗 친구 초대 링크 (누르면 복사돼요)</div>
+          <div class="share-label" id="shareLabel">🔗 친구 초대 링크 (누르면 복사돼요)</div>
           <input class="share-link" id="shareLinkInput" readonly aria-label="친구 초대 링크" />
           <div class="share-actions">
             <button class="ghost-btn" id="copyLinkBtn">📋 링크 복사</button>
@@ -894,13 +1209,118 @@
       </section>
     </div>
 
-    <footer>비밀의 타임캡슐 v3 · 온라인 실시간 연동 · 초대 링크를 눌러 복사</footer>
+    <!-- ========== 화면 3: 친구 그룹 내부 ========== -->
+    <div id="groupView" style="display:none;">
+      <div class="topbar">
+        <div class="top-left">
+          <button class="ghost-btn" id="backFromGroupBtn">← 처음으로</button>
+          <span class="conn-badge checking" data-conn-badge>🟡 연결 확인 중…</span>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-btn" id="snowToggleBtn3">❄️</button>
+        </div>
+      </div>
+
+      <div class="cap-header">
+        <div class="hero-badge">👥 친구 그룹 · 우리끼리 비밀</div>
+        <h1 id="groupTitle">친구 그룹</h1>
+        <div class="pill-row">
+          <div class="cap-code-pill" id="groupCodeText">그룹 코드: ------</div>
+          <div class="pin-pill" id="groupMemberCount">👥 멤버 0명</div>
+        </div>
+        <div class="share-box">
+          <div class="share-label">🔗 그룹 초대 링크 (누르면 복사돼요)</div>
+          <input class="share-link" id="groupShareLinkInput" readonly aria-label="그룹 초대 링크" />
+          <div class="share-actions">
+            <button class="ghost-btn" id="copyGroupLinkBtn" type="button">📋 링크 복사</button>
+            <button class="ghost-btn" id="shareGroupLinkBtn" type="button">🔗 링크 공유</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>👥 그룹 멤버</h2>
+          <span class="small-text" id="groupMyNameText"></span>
+        </div>
+        <div class="member-list" id="memberList"></div>
+        <div class="stack-btns">
+          <button class="btn-primary" id="openGroupCreateBtn" type="button">🔒 그룹 타임캡슐 만들기</button>
+        </div>
+        <div class="hint-box">
+          <strong>👥 그룹 전용 캡슐:</strong> 이 그룹에 들어온 친구들만 함께 볼 수 있어요. 그룹 캡슐은 그룹에 입장한 기기에서만 열려요.<br>
+          <span style="opacity:0.85;">※ 간편 보호예요. 온라인 저장소에 저장되므로 그룹 코드와 비밀번호를 아는 사람은 들어올 수 있어요.</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>그룹 타임캡슐</h2>
+          <div class="section-right">
+            <span id="groupCapTotalText" class="small-text">0개</span>
+            <button class="ghost-btn sm" id="groupRefreshBtn">↻ 새로고침</button>
+          </div>
+        </div>
+        <div id="groupCapsuleList"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>🚪 그룹 나가기</h2>
+        </div>
+        <p class="small-text" style="margin:0 0 10px;line-height:1.55;">이 기기에서만 그룹 목록에서 나가요. 그룹과 그룹 캡슐은 그대로 남고, 다시 들어오려면 그룹 코드와 비밀번호가 필요해요.</p>
+        <button class="ghost-btn" id="leaveGroupBtn" type="button" style="width:100%;">이 기기에서 그룹 나가기</button>
+        <div class="confirm-inline" id="leaveGroupConfirm" style="display:none;">
+          <p>정말 이 기기에서 그룹에서 나갈까요? 다시 들어오려면 그룹 코드와 비밀번호를 입력해야 해요.</p>
+          <div class="modal-actions">
+            <button class="btn-cancel" id="cancelLeaveGroupBtn" type="button">취소</button>
+            <button class="btn-danger-solid" id="confirmLeaveGroupBtn" type="button">나가기</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== 화면 4: 그룹 전용 캡슐 잠금 ========== -->
+    <div id="lockedView" style="display:none;">
+      <div class="topbar">
+        <div class="top-left">
+          <button class="ghost-btn" id="backFromLockBtn">← 처음으로</button>
+          <span class="conn-badge checking" data-conn-badge>🟡 연결 확인 중…</span>
+        </div>
+        <div class="top-actions"></div>
+      </div>
+      <section class="panel lock-panel">
+        <div class="lock-icon">🔒</div>
+        <h2>이 캡슐은 그룹 멤버만 볼 수 있어요</h2>
+        <p class="lock-sub">그룹 코드와 비밀번호로 들어가세요!<br>들어가면 이 캡슐과 그룹의 다른 타임캡슐을 함께 볼 수 있어요.</p>
+        <div class="lock-info" id="lockCapsuleInfo">🔒 그룹 전용 타임캡슐</div>
+        <div class="field locked-fields">
+          <label for="lockGroupCode">그룹 코드</label>
+          <input id="lockGroupCode" type="text" readonly style="text-align:center;letter-spacing:0.2em;font-weight:700;" />
+        </div>
+        <div class="field locked-fields">
+          <label for="lockGroupPin">그룹 비밀번호 (4자리)</label>
+          <input id="lockGroupPin" type="password" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" style="text-align:center;letter-spacing:0.4em;" />
+        </div>
+        <div class="field locked-fields">
+          <label for="lockNickname">내 닉네임</label>
+          <input id="lockNickname" type="text" maxlength="16" placeholder="예: 별빛탐험가" />
+        </div>
+        <button class="btn-primary" id="lockJoinBtn" type="button">👥 그룹으로 들어가서 캡슐 보기</button>
+        <div class="hint-box" style="text-align:left;">
+          ※ 그룹 잠금은 이 기기에 그룹으로 입장한 사람만 화면에서 열어 볼 수 있게 하는 <strong>간편 보호</strong>예요. 온라인 저장소(테스트 모드)에 저장되므로 그룹 코드와 비밀번호를 아는 사람은 접근할 수 있어요.
+        </div>
+      </section>
+    </div>
+
+    <footer>비밀의 타임캡슐 v4 · 온라인 실시간 연동 · 친구 그룹 · 보관함 꾸미기</footer>
   </div>
 
   <!-- 모달: 새 타임캡슐 만들기 -->
   <div class="overlay" id="createModal">
     <div class="modal">
-      <h3>🔒 내 타임캡슐 만들기</h3>
+      <h3 id="createModalTitle">🔒 내 타임캡슐 만들기</h3>
+      <p class="info" id="createGroupNote" style="display:none;"></p>
       <div class="field">
         <label for="newCapTitle">캡슐 이름</label>
         <input id="newCapTitle" type="text" maxlength="24" placeholder="예: 5-2반 졸업 타임캡슐" />
@@ -1034,13 +1454,84 @@
   <!-- 모달: 이용 안내 -->
   <div class="overlay" id="guideModal">
     <div class="modal">
-      <h3>? v3 이용 안내</h3>
-      <p class="info"><strong>🌐 온라인 실시간 연결</strong><br>이제 캡슐과 편지는 Firebase 온라인 저장소에 저장돼요. 친구가 다른 폰에서 넣은 편지도 <strong>↻ 새로고침</strong> 버튼으로 바로 받아 볼 수 있어요. 위쪽 뱃지(🟢 온라인 연결됨 / 🔴 연결 오류)로 연결 상태를 알 수 있어요.</p>
-      <p class="info"><strong>🔗 친구 초대 링크</strong><br>캡슐 화면 위의 초대 링크를 복사해 카톡·인스타로 보내면, 친구는 링크를 누르기만 해도 바로 그 캡슐에 들어와요!</p>
-      <p class="info"><strong>🔐 비밀번호 잠금</strong><br>4자리 비밀번호는 미리보기와 설정 변경을 막는 <strong>간편 잠금</strong>이에요. 정말 중요한 비밀은 편지에 적지 않는 게 좋아요.</p>
-      <p class="info"><strong>❄️ 눈 내리는 밤하늘 · 🎆 꽃가루 · ❤️ 하트 · 📦 백업</strong><br>위쪽 「❄️ 눈」 버튼으로 눈송이를 켜고 끌 수 있고, 봉인이 풀린 편지를 열면 꽃가루가 터져요. 하트를 눌러 마음을 표시하고, JSON 파일로 백업하거나 불러올 수도 있어요. 캡슐 삭제는 설정에서 「캡슐 삭제」를 누른 뒤 한 번 더 확인해요.</p>
+      <h3>? v4 이용 안내</h3>
+      <p class="info"><strong>👥 친구 그룹 (우리끼리만 보기)</strong><br>홈의 「👥 친구 그룹」에서 새 그룹을 만들면 6자리 그룹 코드와 그룹 초대 링크(<code>?group=...</code>)가 생겨요. 친구는 링크를 누르거나 그룹 코드·비밀번호로 들어와 함께 그룹 타임캡슐을 만들어요. 그룹 캡슐은 그룹에 입장한 기기에서만 열려요. <strong>(※ 간편 보호)</strong> 데이터는 온라인 저장소에 있어서 그룹 코드와 비밀번호를 아는 사람은 들어올 수 있어요.</p>
+      <p class="info"><strong>☃️ 10개 단위 이스터에그</strong><br>내가 만든 타임캡슐이 10개가 될 때마다 보관함 선반에 귀여운 인형 친구가 나타나요! (10개 꼬마 눈사람 · 20개 겨울 펭귄 · 30개 아기 북극곰 · 40개 미니 루돌프 · 50개 반짝 왕관 눈사람) 편지를 10통 모으면 작은 참 선물도 와요. 선반 위 인형을 눌러 보세요!</p>
+      <p class="info"><strong>🎨 보관함 꾸미기</strong><br>「🎨 보관함 꾸미기」에서 배경 테마 5종, 선반 스타일 4종, 스티커를 골라 선반 8칸에 놓거나 옮기고 뺄 수 있어요. 꾸민 내용은 이 기기에 저장돼서 새로고침해도 그대로예요.</p>
+      <p class="info"><strong>🌐 온라인 실시간 연결 · 🔗 초대 링크 · ↻ 새로고침</strong><br>캡슐과 편지는 Firebase 온라인 저장소에 저장돼요. 친구가 다른 폰에서 넣은 편지도 <strong>↻ 새로고침</strong> 버튼으로 바로 받아 볼 수 있어요. 위쪽 뱃지(🟢 온라인 연결됨 / 🔴 연결 오류)로 연결 상태를 알 수 있어요. 캡슐 화면 위의 초대 링크를 복사해 카톡·인스타로 보내면 친구는 링크를 누르기만 해도 바로 들어와요.</p>
+      <p class="info"><strong>🔐 비밀번호 잠금 · ❄️ 눈 · 🎆 꽃가루 · ❤️ 하트 · 📦 백업</strong><br>4자리 비밀번호는 미리보기와 설정 변경을 막는 <strong>간편 잠금</strong>이에요. 정말 중요한 비밀은 편지에 적지 않는 게 좋아요. 위쪽 「❄️ 눈」 버튼으로 눈송이를 켜고 끌 수 있고, 봉인이 풀린 편지를 열면 꽃가루가 터져요. 하트를 눌러 마음을 표시하고, JSON 파일로 백업하거나 불러올 수도 있어요. 캡슐 삭제는 설정에서 「캡슐 삭제」를 누른 뒤 한 번 더 확인해요.</p>
       <div class="modal-actions">
         <button class="btn-primary" id="closeGuideBtn">알겠어요!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 보관함 꾸미기 -->
+  <div class="overlay" id="decorModal">
+    <div class="modal decor-modal">
+      <h3>🎨 내 보관함 꾸미기</h3>
+      <p class="info" style="margin-bottom:8px;">마음에 드는 배경과 선반을 고르고, 스티커를 놓아 우리 보관함을 꾸며 보세요!</p>
+      <div class="decor-label">🖼️ 배경 테마</div>
+      <div class="theme-grid" id="themePicker"></div>
+      <div class="decor-label">🪵 보관함 선반 스타일</div>
+      <div class="style-grid" id="stylePicker"></div>
+      <div class="decor-label">👀 선반 미리보기 <span class="decor-sub" id="decorHint">스티커를 고르고 칸을 눌러 놓아 보세요</span></div>
+      <div id="decorShelf" class="shelf-stage theme-night"></div>
+      <div class="decor-label">✨ 스티커 (골라서 칸을 탭!)</div>
+      <div class="palette-grid" id="stickerPalette"></div>
+      <div class="decor-label">🎁 내 인형 · 참</div>
+      <div class="palette-grid" id="itemPalette"></div>
+      <div class="modal-actions">
+        <button class="btn-danger" id="clearDecorBtn" type="button">선반 비우기</button>
+        <button class="btn-primary" id="closeDecorBtn" type="button">다 됐어요!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 새 친구 그룹 만들기 -->
+  <div class="overlay" id="createGroupModal">
+    <div class="modal">
+      <h3>👥 새 친구 그룹 만들기</h3>
+      <p class="info">그룹을 만들면 6자리 그룹 코드와 초대 링크가 생겨요. 그룹에 들어온 친구들끼리만 그룹 타임캡슐을 함께 볼 수 있어요.</p>
+      <div class="field">
+        <label for="newGroupName">그룹 이름</label>
+        <input id="newGroupName" type="text" maxlength="20" placeholder="예: 5-2 비밀 친구들" />
+      </div>
+      <div class="field">
+        <label for="newGroupPin">그룹 입장 비밀번호 (4자리 숫자)</label>
+        <input id="newGroupPin" type="password" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" />
+      </div>
+      <div class="field">
+        <label for="newGroupNick">내 닉네임</label>
+        <input id="newGroupNick" type="text" maxlength="16" placeholder="예: 별빛탐험가" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="closeCreateGroupBtn" type="button">취소</button>
+        <button class="btn-primary" id="confirmCreateGroupBtn" type="button">그룹 만들기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달: 친구 그룹 들어가기 -->
+  <div class="overlay" id="joinGroupModal">
+    <div class="modal">
+      <h3>👥 친구 그룹 들어가기</h3>
+      <p class="info" id="joinGroupHint">친구에게 받은 그룹 코드와 비밀번호를 입력하면 그룹에 들어갈 수 있어요.</p>
+      <div class="field">
+        <label for="joinGroupCode">그룹 코드 (6자리)</label>
+        <input id="joinGroupCode" type="text" maxlength="6" placeholder="예: GROUP1" style="text-transform:uppercase;" />
+      </div>
+      <div class="field">
+        <label for="joinGroupPin">그룹 비밀번호 (4자리)</label>
+        <input id="joinGroupPin" type="password" inputmode="numeric" maxlength="4" placeholder="숫자 4자리" />
+      </div>
+      <div class="field">
+        <label for="joinGroupNick">내 닉네임</label>
+        <input id="joinGroupNick" type="text" maxlength="16" placeholder="예: 구름친구" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="closeJoinGroupBtn" type="button">닫기</button>
+        <button class="btn-primary" id="confirmJoinGroupBtn" type="button">그룹 들어가기</button>
       </div>
     </div>
   </div>
@@ -1063,6 +1554,13 @@
 
     const KEY_MY_CODES = "stc_my_codes";
     const KEY_SNOW = "stc_snow_on";
+    const KEY_MY_CREATED = "stc_my_created";
+    const KEY_MY_GROUPS = "stc_my_groups";
+    const KEY_SHELF_THEME = "stc_shelf_theme";
+    const KEY_SHELF_STYLE = "stc_shelf_style";
+    const KEY_SHELF_SLOTS = "stc_shelf_slots";
+    const KEY_UNLOCK_SEEN = "stc_unlock_seen";
+    const KEY_LAST_NICK = "stc_last_nick";
 
     let currentCode = null;
     let currentCapsule = null;
@@ -1073,6 +1571,13 @@
     let previewMode = false;
     let readingKey = null;
     let pinAction = null;
+    let currentGroupCode = null;
+    let currentGroup = null;
+    let groupLoadSeq = 0;
+    let lockedCapsule = null;
+    let createForGroup = null;
+    let decorSel = null;
+    let homeStats = { created: 0, letters: 0, loaded: false };
 
     // ---------- 0. 연결 상태 뱃지 ----------
     function setConn(state) {
@@ -1143,6 +1648,7 @@
         owner: data.owner || "익명",
         openDate: data.openDate || "2027-01-12",
         pin: data.pin || "",
+        groupCode: typeof data.groupCode === "string" ? data.groupCode : "",
         createdAt: Number(data.createdAt) || 0
       };
     }
@@ -1168,14 +1674,16 @@
         .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     }
     async function dbCreateCapsule(cap) {
-      await api("PUT", `/capsules/${cap.code}.json`, {
+      const body = {
         code: cap.code,
         title: cap.title,
         owner: cap.owner,
         openDate: cap.openDate,
         pin: cap.pin || "",
         createdAt: cap.createdAt
-      });
+      };
+      if (cap.groupCode) body.groupCode = cap.groupCode;
+      await api("PUT", `/capsules/${cap.code}.json`, body);
     }
     async function dbUpdateCapsule(cap) {
       await api("PATCH", `/capsules/${cap.code}.json`, {
@@ -1184,9 +1692,12 @@
         pin: cap.pin || ""
       });
     }
-    async function dbDeleteCapsule(code) {
+    async function dbDeleteCapsule(code, groupCode) {
       await api("DELETE", `/capsules/${code}.json`);
       await api("DELETE", `/letters/${code}.json`);
+      if (groupCode) {
+        try { await api("DELETE", `/groupCapsules/${groupCode}/${code}.json`); } catch (e) {}
+      }
     }
     async function dbAddLetter(code, letter) {
       const res = await api("POST", `/letters/${code}.json`, letter);
@@ -1205,6 +1716,65 @@
         if (!existing) return code;
       }
       throw new DbError("code", "새 코드를 만들지 못했어요. 다시 한 번 눌러 주세요.");
+    }
+
+    // ---------- 0-1-2. 친구 그룹 데이터 도우미 ----------
+    function normalizeGroupCode(v) {
+      return String(v || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+    }
+    function randomGroupCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+    function makeMemberId() {
+      return "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    }
+    function groupInviteUrl(code) {
+      return `${SHARE_BASE}?group=${code}`;
+    }
+    async function dbGetGroup(code) {
+      const data = await api("GET", `/groups/${code}.json`);
+      if (!data || typeof data !== "object") return null;
+      return {
+        code,
+        name: data.name || "이름 없는 그룹",
+        pin: data.pin || "",
+        members: data.members && typeof data.members === "object" ? data.members : {},
+        createdAt: Number(data.createdAt) || 0
+      };
+    }
+    async function dbCreateGroup(group) {
+      await api("PUT", `/groups/${group.code}.json`, {
+        code: group.code,
+        name: group.name,
+        pin: group.pin,
+        members: group.members,
+        createdAt: group.createdAt
+      });
+    }
+    async function dbJoinGroup(code, memberId, name) {
+      await api("PATCH", `/groups/${code}/members/${memberId}.json`, { name, joinedAt: Date.now() });
+    }
+    async function dbAddGroupCapsule(groupCode, capsuleCode) {
+      await api("PUT", `/groupCapsules/${groupCode}/${capsuleCode}.json`, Date.now());
+    }
+    async function dbGetGroupCapsuleCodes(groupCode) {
+      const data = await api("GET", `/groupCapsules/${groupCode}.json`);
+      if (!data || typeof data !== "object") return [];
+      return Object.keys(data).filter((c) => /^[A-Z0-9]{6}$/.test(c));
+    }
+    async function dbRemoveGroupCapsule(groupCode, capsuleCode) {
+      try { await api("DELETE", `/groupCapsules/${groupCode}/${capsuleCode}.json`); } catch (e) {}
+    }
+    async function createUniqueGroupCode() {
+      for (let i = 0; i < 5; i++) {
+        const code = randomGroupCode();
+        const existing = await api("GET", `/groups/${code}.json`);
+        if (!existing) return code;
+      }
+      throw new DbError("code", "새 그룹 코드를 만들지 못했어요. 다시 한 번 눌러 주세요.");
     }
 
     // ---------- 0-2. 내 기기 북마크 (stc_my_codes) ----------
@@ -1232,6 +1802,77 @@
       saveMyCodes(getMyCodes().filter((c) => c !== code));
     }
 
+    // ---------- 0-3. 내가 만든 캡슐 · 내 친구 그룹 · 마지막 닉네임 (localStorage) ----------
+    function getMyCreated() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(KEY_MY_CREATED) || "[]");
+        if (!Array.isArray(arr)) return [];
+        return [...new Set(arr.filter((c) => typeof c === "string" && /^[A-Z0-9]{6}$/.test(c)))];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveMyCreated(arr) {
+      const clean = [...new Set((arr || []).filter((c) => typeof c === "string" && /^[A-Z0-9]{6}$/.test(c)))];
+      localStorage.setItem(KEY_MY_CREATED, JSON.stringify(clean));
+    }
+    function addMyCreated(code) {
+      const arr = getMyCreated();
+      if (!arr.includes(code)) {
+        arr.push(code);
+        saveMyCreated(arr);
+      }
+    }
+    function removeMyCreated(code) {
+      saveMyCreated(getMyCreated().filter((c) => c !== code));
+    }
+    function getMyGroups() {
+      try {
+        const obj = JSON.parse(localStorage.getItem(KEY_MY_GROUPS) || "{}");
+        if (!obj || typeof obj !== "object" || Array.isArray(obj)) return {};
+        const out = {};
+        Object.keys(obj).forEach((k) => {
+          const code = normalizeGroupCode(k);
+          const v = obj[k];
+          if (!/^[A-Z0-9]{6}$/.test(code) || !v || typeof v !== "object") return;
+          out[code] = {
+            code,
+            name: String(v.name || "친구 그룹").slice(0, 20),
+            memberId: String(v.memberId || ""),
+            myName: String(v.myName || "친구").slice(0, 16),
+            joinedAt: Number(v.joinedAt) || 0
+          };
+        });
+        return out;
+      } catch (e) {
+        return {};
+      }
+    }
+    function saveMyGroups(obj) {
+      localStorage.setItem(KEY_MY_GROUPS, JSON.stringify(obj || {}));
+    }
+    function addMyGroup(info) {
+      const all = getMyGroups();
+      all[info.code] = info;
+      saveMyGroups(all);
+    }
+    function removeMyGroup(code) {
+      const all = getMyGroups();
+      delete all[code];
+      saveMyGroups(all);
+    }
+    function isMemberOfGroup(code) {
+      if (!code) return false;
+      const all = getMyGroups();
+      return !!(all[code] && all[code].memberId);
+    }
+    function getLastNick() {
+      try { return localStorage.getItem(KEY_LAST_NICK) || ""; } catch (e) { return ""; }
+    }
+    function saveLastNick(name) {
+      try { if (name) localStorage.setItem(KEY_LAST_NICK, String(name).slice(0, 16)); } catch (e) {}
+    }
+
     // ---------- 1. 배경 별 & 눈송이 ----------
     (function makeStars() {
       const box = document.getElementById("stars");
@@ -1257,6 +1898,7 @@
       const on = isSnowOn();
       document.getElementById("snowToggleBtn").textContent = on ? "❄️ 눈 ON" : "❄️ 눈 OFF";
       document.getElementById("snowToggleBtn2").textContent = on ? "❄️" : "☁️";
+      document.getElementById("snowToggleBtn3").textContent = on ? "❄️" : "☁️";
       if (!on) return;
       for (let i = 0; i < 24; i++) {
         const f = document.createElement("div");
@@ -1276,6 +1918,7 @@
     }
     document.getElementById("snowToggleBtn").addEventListener("click", toggleSnow);
     document.getElementById("snowToggleBtn2").addEventListener("click", toggleSnow);
+    document.getElementById("snowToggleBtn3").addEventListener("click", toggleSnow);
 
     // ---------- 2. 꽃가루 애니메이션 ----------
     function fireConfetti() {
@@ -1401,22 +2044,613 @@
       ta.remove();
       return ok;
     }
-    async function copyShareLink(silent) {
-      if (!currentCode) return;
-      const url = shareUrl(currentCode);
+    function currentShareUrl() {
+      if (currentCapsule && currentCapsule.groupCode) return groupInviteUrl(currentCapsule.groupCode);
+      return currentCode ? shareUrl(currentCode) : "";
+    }
+    async function copyToClipboard(text) {
       let ok = false;
       try {
         if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(url);
+          await navigator.clipboard.writeText(text);
           ok = true;
         }
       } catch (e) { ok = false; }
-      if (!ok) ok = legacyCopy(url);
+      if (!ok) ok = legacyCopy(text);
+      return ok;
+    }
+    async function copyShareLink(silent) {
+      const url = currentShareUrl();
+      if (!url) return;
+      const ok = await copyToClipboard(url);
       if (!silent) {
+        const isGroupCap = !!(currentCapsule && currentCapsule.groupCode);
         showToast(ok
-          ? "초대 링크를 복사했어요! 친구에게 붙여넣어 보내세요 💌"
+          ? (isGroupCap
+            ? "그룹 초대 링크를 복사했어요! 친구가 링크를 누르면 그룹으로 들어와요 👥"
+            : "초대 링크를 복사했어요! 친구에게 붙여넣어 보내세요 💌")
           : "복사가 안 됐어요. 링크를 길게 눌러 직접 복사해 주세요.");
       }
+    }
+
+    // ---------- 3-5. 보관함 꾸미기 & 10개 단위 이스터에그 ----------
+    const THEMES = [
+      { id: "night", name: "밤하늘 별빛" },
+      { id: "forest", name: "눈 내리는 숲" },
+      { id: "pink", name: "핑크 겨울하늘" },
+      { id: "mint", name: "민트 오로라" },
+      { id: "sunset", name: "노을빛 창가" }
+    ];
+    const SHELF_STYLES = [
+      { id: "wood", name: "우드 선반" },
+      { id: "snow", name: "화이트 스노우" },
+      { id: "pink", name: "파스텔 핑크" },
+      { id: "crystal", name: "유리 크리스탈" }
+    ];
+    const STICKERS = [
+      { id: "star", emoji: "⭐", name: "별" },
+      { id: "ribbon", emoji: "🎀", name: "리본" },
+      { id: "flake", emoji: "❄️", name: "눈꽃" },
+      { id: "tree", emoji: "🎄", name: "미니 트리" },
+      { id: "heart", emoji: "💖", name: "하트" },
+      { id: "sparkle", emoji: "✨", name: "반짝이" },
+      { id: "moon", emoji: "🌙", name: "초승달" },
+      { id: "cookie", emoji: "🍪", name: "쿠키" }
+    ];
+    const CHARMS = [
+      { id: "charm_flake", emoji: "❄️", name: "눈꽃 참", letters: 10 },
+      { id: "charm_bell", emoji: "🔔", name: "은방울 참", letters: 20 },
+      { id: "charm_star", emoji: "🌟", name: "별빛 참", letters: 30 }
+    ];
+    const DECOR_SLOT_COUNT = 8;
+
+    function dollSnowmanSvg() {
+      return `<svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="32" cy="67" rx="19" ry="4" fill="rgba(0,0,0,0.18)"/>
+        <path d="M17 51 L8 44" stroke="#b98b5e" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M47 51 L56 44" stroke="#b98b5e" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="32" cy="52" r="16" fill="#f2f8ff" stroke="#b8d3f0" stroke-width="1.6"/>
+        <rect x="18" y="39" width="28" height="7" rx="3.5" fill="#ffb3c9"/>
+        <rect x="39" y="44" width="7" height="13" rx="3" fill="#ff9db9"/>
+        <path d="M18 43 h28" stroke="#ff8fb1" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <circle cx="32" cy="27" r="13" fill="#ffffff" stroke="#b8d3f0" stroke-width="1.6"/>
+        <path d="M20 19 Q32 3 44 19 Z" fill="#9ec5ff" stroke="#77a4ea" stroke-width="1.4"/>
+        <rect x="18" y="17.5" width="28" height="5.5" rx="2.7" fill="#cfe2ff" stroke="#77a4ea" stroke-width="1"/>
+        <circle cx="32" cy="8" r="4" fill="#ffffff" stroke="#cfe2ff" stroke-width="1"/>
+        <circle cx="27" cy="26" r="1.9" fill="#35476a"/>
+        <circle cx="37" cy="26" r="1.9" fill="#35476a"/>
+        <path d="M32 28 L40 31 L32 33.5 Z" fill="#ff9c5b"/>
+        <path d="M28.5 35 Q32 37.5 35.5 35" stroke="#35476a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <circle cx="23" cy="30.5" r="2.2" fill="#ffc2d6" opacity="0.85"/>
+        <circle cx="41" cy="30.5" r="2.2" fill="#ffc2d6" opacity="0.85"/>
+        <circle cx="32" cy="49" r="1.6" fill="#8aa4c8"/>
+        <circle cx="32" cy="56" r="1.6" fill="#8aa4c8"/>
+      </svg>`;
+    }
+    function dollPenguinSvg() {
+      return `<svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="32" cy="67" rx="18" ry="4" fill="rgba(0,0,0,0.18)"/>
+        <ellipse cx="13.5" cy="44" rx="4.2" ry="10.5" fill="#3b4870" transform="rotate(14 13.5 44)"/>
+        <ellipse cx="50.5" cy="44" rx="4.2" ry="10.5" fill="#3b4870" transform="rotate(-14 50.5 44)"/>
+        <ellipse cx="32" cy="42" rx="17" ry="24" fill="#33405f" stroke="#222c47" stroke-width="1.6"/>
+        <ellipse cx="32" cy="48" rx="11.5" ry="15" fill="#ffffff"/>
+        <ellipse cx="32" cy="27" rx="11.5" ry="9.5" fill="#ffffff"/>
+        <circle cx="27.5" cy="26.5" r="1.9" fill="#222c47"/>
+        <circle cx="36.5" cy="26.5" r="1.9" fill="#222c47"/>
+        <path d="M32 29.5 L37.5 32.5 L32 35.5 L26.5 32.5 Z" fill="#ffb347" stroke="#e8932c" stroke-width="0.8"/>
+        <circle cx="23" cy="31" r="2.2" fill="#ffc2d6" opacity="0.9"/>
+        <circle cx="41" cy="31" r="2.2" fill="#ffc2d6" opacity="0.9"/>
+        <rect x="17.5" y="37.5" width="29" height="6.5" rx="3.2" fill="#ff8fa3"/>
+        <rect x="40" y="42" width="6.5" height="12" rx="3" fill="#ff7c95"/>
+        <path d="M17.5 41 h29" stroke="#e86a85" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <ellipse cx="25" cy="66" rx="5.5" ry="2.6" fill="#ffb347"/>
+        <ellipse cx="39" cy="66" rx="5.5" ry="2.6" fill="#ffb347"/>
+      </svg>`;
+    }
+    function dollBearSvg() {
+      return `<svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="32" cy="67" rx="18" ry="4" fill="rgba(0,0,0,0.18)"/>
+        <circle cx="18.5" cy="16" r="6.2" fill="#f4f9ff" stroke="#c4d8f2" stroke-width="1.4"/>
+        <circle cx="45.5" cy="16" r="6.2" fill="#f4f9ff" stroke="#c4d8f2" stroke-width="1.4"/>
+        <circle cx="18.5" cy="16" r="3" fill="#ffd6e4"/>
+        <circle cx="45.5" cy="16" r="3" fill="#ffd6e4"/>
+        <ellipse cx="32" cy="54" rx="14.5" ry="15" fill="#f7fbff" stroke="#c4d8f2" stroke-width="1.5"/>
+        <ellipse cx="17.5" cy="50" rx="4.2" ry="7" fill="#f7fbff" stroke="#c4d8f2" stroke-width="1.3"/>
+        <ellipse cx="46.5" cy="50" rx="4.2" ry="7" fill="#f7fbff" stroke="#c4d8f2" stroke-width="1.3"/>
+        <rect x="20.5" y="37.5" width="23" height="5.5" rx="2.7" fill="#9be3cf"/>
+        <circle cx="32" cy="26" r="14.5" fill="#f7fbff" stroke="#c4d8f2" stroke-width="1.5"/>
+        <ellipse cx="32" cy="30.5" rx="7" ry="5.4" fill="#ffffff" stroke="#d7e6f8" stroke-width="1"/>
+        <ellipse cx="32" cy="28.5" rx="2.7" ry="2" fill="#46536b"/>
+        <path d="M30 32.5 Q32 34.5 34 32.5" stroke="#46536b" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <circle cx="26" cy="23.5" r="1.9" fill="#35476a"/>
+        <circle cx="38" cy="23.5" r="1.9" fill="#35476a"/>
+        <circle cx="22.5" cy="28" r="2.1" fill="#ffc2d6" opacity="0.85"/>
+        <circle cx="41.5" cy="28" r="2.1" fill="#ffc2d6" opacity="0.85"/>
+        <ellipse cx="25.5" cy="66" rx="5.5" ry="2.8" fill="#e8f2ff" stroke="#c4d8f2" stroke-width="1.1"/>
+        <ellipse cx="38.5" cy="66" rx="5.5" ry="2.8" fill="#e8f2ff" stroke="#c4d8f2" stroke-width="1.1"/>
+      </svg>`;
+    }
+    function dollRudolphSvg() {
+      return `<svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="32" cy="67" rx="19" ry="4" fill="rgba(0,0,0,0.18)"/>
+        <path d="M24 16 Q19 7 12 5 M20 11 Q16 12 13 10 M40 16 Q45 7 52 5 M44 11 Q48 12 51 10" stroke="#8a5a36" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="22.5" cy="62" rx="3.6" ry="5" fill="#b47645"/>
+        <ellipse cx="29.5" cy="64" rx="3.6" ry="4.6" fill="#a86a42"/>
+        <ellipse cx="38" cy="64" rx="3.6" ry="4.6" fill="#a86a42"/>
+        <ellipse cx="45" cy="62" rx="3.6" ry="5" fill="#b47645"/>
+        <ellipse cx="32" cy="51" rx="15.5" ry="13.5" fill="#c98a5e" stroke="#a86a42" stroke-width="1.5"/>
+        <circle cx="49" cy="46" r="3.4" fill="#f6dcc4"/>
+        <ellipse cx="17.5" cy="24.5" rx="5" ry="3" fill="#d99a6c" stroke="#a86a42" stroke-width="1.2" transform="rotate(-24 17.5 24.5)"/>
+        <ellipse cx="46.5" cy="24.5" rx="5" ry="3" fill="#d99a6c" stroke="#a86a42" stroke-width="1.2" transform="rotate(24 46.5 24.5)"/>
+        <circle cx="32" cy="27" r="13" fill="#d99a6c" stroke="#a86a42" stroke-width="1.5"/>
+        <ellipse cx="32" cy="32.5" rx="7" ry="5.2" fill="#f6dcc4"/>
+        <circle cx="32" cy="29.5" r="4.4" fill="#ff5a5f" stroke="#e04348" stroke-width="1"/>
+        <circle cx="30.7" cy="28.2" r="1.2" fill="rgba(255,255,255,0.75)"/>
+        <circle cx="27" cy="24.5" r="1.9" fill="#35476a"/>
+        <circle cx="37" cy="24.5" r="1.9" fill="#35476a"/>
+        <circle cx="22.5" cy="28.5" r="2.1" fill="#ffc2d6" opacity="0.85"/>
+        <circle cx="41.5" cy="28.5" r="2.1" fill="#ffc2d6" opacity="0.85"/>
+        <rect x="22" y="39" width="20" height="5" rx="2.5" fill="#9be3cf"/>
+        <circle cx="32" cy="44" r="2.4" fill="#ffd257" stroke="#e3a92e" stroke-width="0.8"/>
+      </svg>`;
+    }
+    function dollKingSvg() {
+      return `<svg viewBox="0 0 64 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="32" cy="67" rx="19" ry="4" fill="rgba(0,0,0,0.18)"/>
+        <path d="M17 51 L8 44 M47 51 L56 44" stroke="#b98b5e" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="32" cy="52" r="16" fill="#f2f8ff" stroke="#b8d3f0" stroke-width="1.6"/>
+        <rect x="18" y="39" width="28" height="7" rx="3.5" fill="#b79bff"/>
+        <rect x="39" y="44" width="7" height="13" rx="3" fill="#a184f5"/>
+        <path d="M18 43 h28" stroke="#8f71e8" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <circle cx="32" cy="27" r="13" fill="#ffffff" stroke="#b8d3f0" stroke-width="1.6"/>
+        <path d="M20 20 L20 7 L26.5 12.5 L32 4 L37.5 12.5 L44 7 L44 20 Z" fill="#ffd257" stroke="#e3a92e" stroke-width="1.4" stroke-linejoin="round"/>
+        <circle cx="26.5" cy="16" r="1.7" fill="#ff7aa2"/>
+        <circle cx="32" cy="16" r="1.7" fill="#78d0ff"/>
+        <circle cx="37.5" cy="16" r="1.7" fill="#9bffb5"/>
+        <circle cx="27" cy="27.5" r="1.9" fill="#35476a"/>
+        <circle cx="37" cy="27.5" r="1.9" fill="#35476a"/>
+        <path d="M32 29.5 L40 32.5 L32 35 Z" fill="#ff9c5b"/>
+        <path d="M28.5 37 Q32 39.5 35.5 37" stroke="#35476a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <circle cx="23" cy="32" r="2.2" fill="#ffc2d6" opacity="0.85"/>
+        <circle cx="41" cy="32" r="2.2" fill="#ffc2d6" opacity="0.85"/>
+        <circle cx="32" cy="49" r="1.6" fill="#8aa4c8"/>
+        <circle cx="32" cy="56" r="1.6" fill="#8aa4c8"/>
+        <path d="M9 14 l1.5 3.5 L14 19 l-3.5 1.5 L9 24 l-1.5-3.5 L4 19 l3.5-1.5 Z" fill="#fff3b0"/>
+        <path d="M55 26 l1.2 2.8 L59 30 l-2.8 1.2 L55 34 l-1.2-2.8 L51 30 l2.8-1.2 Z" fill="#fff3b0"/>
+        <circle cx="53" cy="14" r="1.8" fill="#fff3b0"/>
+      </svg>`;
+    }
+    const DOLLS = [
+      { id: "doll_snowman", name: "꼬마 눈사람 인형", emoji: "☃️", count: 10, svg: dollSnowmanSvg(), lines: ["오늘도 고마워! ⛄", "비밀 잘 지키고 있어요~", "10개 달성! 최고야!"] },
+      { id: "doll_penguin", name: "겨울 펭귄 인형", emoji: "🐧", count: 20, svg: dollPenguinSvg(), lines: ["20개 달성! 멋져요!", "같이 눈사람 만들래? ⛄", "목도리 따뜻하지?"] },
+      { id: "doll_bear", name: "아기 북극곰 인형", emoji: "🐻‍❄️", count: 30, svg: dollBearSvg(), lines: ["30개 달성! 대단해요!", "포근하게 안아 줄게~"] },
+      { id: "doll_rudolph", name: "미니 루돌프 인형", emoji: "🦌", count: 40, svg: dollRudolphSvg(), lines: ["40개 달성! 반짝반짝!", "빨간 코가 빛나요~ 🎄"] },
+      { id: "doll_king", name: "반짝 왕관 눈사람", emoji: "👑", count: 50, svg: dollKingSvg(), lines: ["50개 달성! 왕관이 어울려? 👑", "모든 인형 친구를 만났어요!"] }
+    ];
+
+    function getCatalogItem(id) {
+      if (typeof id !== "string") return null;
+      const s = STICKERS.find((x) => x.id === id);
+      if (s) return { kind: "sticker", id: s.id, emoji: s.emoji, name: s.name };
+      const c = CHARMS.find((x) => x.id === id);
+      if (c) return { kind: "charm", id: c.id, emoji: c.emoji, name: c.name, letters: c.letters };
+      const d = DOLLS.find((x) => x.id === id);
+      if (d) return { kind: "doll", id: d.id, emoji: d.emoji, name: d.name, count: d.count, svg: d.svg, lines: d.lines };
+      return null;
+    }
+    function itemVisualHtml(item) {
+      if (item.kind === "doll") return `<span class="slot-item" data-item="${item.id}">${item.svg}</span>`;
+      return `<span class="slot-item" data-item="${item.id}">${item.emoji}</span>`;
+    }
+    function getDecor() {
+      let theme = "night";
+      let style = "wood";
+      let slots = [];
+      try { theme = localStorage.getItem(KEY_SHELF_THEME) || "night"; } catch (e) {}
+      try { style = localStorage.getItem(KEY_SHELF_STYLE) || "wood"; } catch (e) {}
+      try { slots = JSON.parse(localStorage.getItem(KEY_SHELF_SLOTS) || "[]"); } catch (e) { slots = []; }
+      if (!THEMES.some((t) => t.id === theme)) theme = "night";
+      if (!SHELF_STYLES.some((s) => s.id === style)) style = "wood";
+      const clean = [];
+      for (let i = 0; i < DECOR_SLOT_COUNT; i++) {
+        const v = Array.isArray(slots) ? slots[i] : null;
+        clean.push(typeof v === "string" && getCatalogItem(v) ? v : null);
+      }
+      return { theme, style, slots: clean };
+    }
+    function saveDecor(decor) {
+      try {
+        localStorage.setItem(KEY_SHELF_THEME, decor.theme);
+        localStorage.setItem(KEY_SHELF_STYLE, decor.style);
+        localStorage.setItem(KEY_SHELF_SLOTS, JSON.stringify(decor.slots));
+      } catch (e) {}
+    }
+    function getUnlockSeen() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(KEY_UNLOCK_SEEN) || "[]");
+        return Array.isArray(arr) ? arr.filter((x) => typeof x === "string") : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function saveUnlockSeen(arr) {
+      try { localStorage.setItem(KEY_UNLOCK_SEEN, JSON.stringify([...new Set(arr)])); } catch (e) {}
+    }
+    function getUnlockedDolls() {
+      return DOLLS.filter((d) => homeStats.created >= d.count);
+    }
+    function getUnlockedCharms() {
+      return CHARMS.filter((c) => homeStats.letters >= c.letters);
+    }
+    function getUnlockedIds() {
+      const set = new Set();
+      getUnlockedDolls().forEach((d) => set.add(d.id));
+      getUnlockedCharms().forEach((c) => set.add(c.id));
+      return set;
+    }
+    function nextMilestone(count) {
+      for (const d of DOLLS) if (d.count > count) return d.count;
+      return null;
+    }
+    function pickDollLine(doll) {
+      const lines = (doll && doll.lines) || [];
+      if (lines.length === 0) return `${doll ? doll.name : "인형"} ⛄`;
+      return lines[Math.floor(Math.random() * lines.length)];
+    }
+    function showBubble(host, text) {
+      host.querySelectorAll(".speech-bubble").forEach((b) => b.remove());
+      const b = document.createElement("span");
+      b.className = "speech-bubble";
+      b.textContent = text;
+      host.appendChild(b);
+      setTimeout(() => { if (b.parentNode === host) b.remove(); }, 2600);
+    }
+
+    // 해금된 보상인데 잠금 상태가 된(캡슐이 줄어든) 아이템 정리
+    function pruneDecor() {
+      const decor = getDecor();
+      const unlocked = getUnlockedIds();
+      let changed = false;
+      for (let i = 0; i < decor.slots.length; i++) {
+        const id = decor.slots[i];
+        if (!id) continue;
+        const item = getCatalogItem(id);
+        if (item && item.kind !== "sticker" && !unlocked.has(id)) {
+          decor.slots[i] = null;
+          changed = true;
+        }
+      }
+      if (changed) saveDecor(decor);
+      const seen = getUnlockSeen().filter((id) => {
+        const item = getCatalogItem(id);
+        return item && (item.kind === "sticker" || unlocked.has(id));
+      });
+      saveUnlockSeen(seen);
+      return decor;
+    }
+
+    // 새로 해금된 인형/참을 선반 빈 칸에 자동으로 놓고 축하하기
+    function syncUnlockedRewards() {
+      const unlockedDolls = getUnlockedDolls();
+      const unlockedCharms = getUnlockedCharms();
+      const seen = getUnlockSeen();
+      const newly = [];
+      unlockedDolls.forEach((d) => {
+        if (!seen.includes(d.id)) { seen.push(d.id); newly.push({ kind: "doll", item: d }); }
+      });
+      unlockedCharms.forEach((c) => {
+        if (!seen.includes(c.id)) { seen.push(c.id); newly.push({ kind: "charm", item: c }); }
+      });
+      if (newly.length === 0) return;
+      const decor = getDecor();
+      newly.forEach((n) => {
+        const empty = decor.slots.indexOf(null);
+        if (empty !== -1) decor.slots[empty] = n.item.id;
+      });
+      saveDecor(decor);
+      saveUnlockSeen(seen);
+      const newDoll = newly.filter((n) => n.kind === "doll").pop();
+      if (newDoll) {
+        const d = newDoll.item;
+        fireConfetti();
+        showToast(`🎉 타임캡슐 ${d.count}개 달성! 보관함에 ${d.emoji} ${d.name} 친구가 나타났어요!`);
+      } else {
+        const c = newly[newly.length - 1].item;
+        showToast(`🎉 편지 ${c.letters}통 달성! ${c.emoji} ${c.name} 선물이 왔어요!`);
+      }
+    }
+
+    function applyHomeStats(created, letters, authoritative) {
+      homeStats = { created: Math.max(0, created), letters: Math.max(0, letters), loaded: true };
+      if (authoritative) pruneDecor();
+      syncUnlockedRewards();
+      renderHomeShelf();
+      renderEggs();
+    }
+
+    function shelfStageHtml(decor, mode) {
+      const unlocked = getUnlockedIds();
+      const sel = decorSel;
+      let html = "";
+      for (let row = 0; row < 2; row++) {
+        html += `<div class="shelf-tier"><div class="shelf-slots">`;
+        for (let col = 0; col < 4; col++) {
+          const idx = row * 4 + col;
+          const id = decor.slots[idx];
+          const item = id ? getCatalogItem(id) : null;
+          const visible = !!(item && (item.kind === "sticker" || unlocked.has(id)));
+          let cls = "shelf-slot";
+          if (mode === "decor" && sel) {
+            if (sel.type === "move" && sel.from === idx) cls += " move-from";
+            if (sel.type === "palette") cls += " active-slot";
+          }
+          const aria = visible ? item.name : "빈 칸";
+          html += `<div class="${cls}" data-slot="${idx}" data-mode="${mode}" role="button" tabindex="0" aria-label="선반 칸 ${idx + 1} · ${escapeHtml(aria)}">`;
+          if (visible) {
+            html += itemVisualHtml(item);
+            if (mode === "decor") html += `<span class="slot-remove" data-remove="${idx}" title="빼기">✕</span>`;
+          }
+          html += `</div>`;
+        }
+        html += `</div><div class="shelf-board style-${decor.style}"></div></div>`;
+      }
+      return html;
+    }
+
+    function renderHomeShelf() {
+      const stage = document.getElementById("homeShelf");
+      if (!stage) return;
+      const decor = getDecor();
+      stage.className = "shelf-stage theme-" + decor.theme;
+      stage.innerHTML = shelfStageHtml(decor, "home");
+      stage.querySelectorAll(".shelf-slot").forEach((slot) => {
+        const idx = Number(slot.dataset.slot);
+        slot.addEventListener("click", () => {
+          const decorNow = getDecor();
+          const id = decorNow.slots[idx];
+          if (!id) return;
+          const item = getCatalogItem(id);
+          if (!item) return;
+          const visual = slot.querySelector(".slot-item");
+          if (visual) { visual.classList.remove("wiggle"); void visual.offsetWidth; visual.classList.add("wiggle"); }
+          if (item.kind === "doll") showBubble(slot, pickDollLine(item));
+          else if (item.kind === "charm") showBubble(slot, `${item.emoji} ${item.name}`);
+        });
+      });
+    }
+
+    function renderEggs() {
+      const created = homeStats.created;
+      const letters = homeStats.letters;
+      const unlockedDolls = getUnlockedDolls();
+      const unlockedCharms = getUnlockedCharms();
+      const next = nextMilestone(created);
+      const pText = document.getElementById("eggProgressText");
+      const fill = document.getElementById("eggGaugeFill");
+      if (!pText || !fill) return;
+      let pct = 0;
+      if (next === null) {
+        pct = 100;
+        pText.innerHTML = `👑 모든 인형 친구를 만났어요! 내가 만든 타임캡슐 <strong>${created}개</strong>`;
+      } else if (unlockedDolls.length === 0) {
+        pct = Math.min(100, (created / 10) * 100);
+        pText.innerHTML = `🤫 숨겨진 친구가 있어요... <strong>10개째</strong>에 나타나요!<br><span class="egg-sub">지금 내가 만든 타임캡슐 <strong>${created}개</strong> · ${Math.max(0, 10 - created)}개 더 만들면 돼요</span>`;
+      } else {
+        const base = next - 10;
+        pct = Math.min(100, Math.max(0, ((created - base) / 10) * 100));
+        pText.innerHTML = `🎁 내 인형 친구 <strong>${unlockedDolls.length}마리</strong> · 다음 친구까지 <strong>${next - created}개</strong><br><span class="egg-sub">내가 만든 타임캡슐 <strong>${created}개</strong>${letters > 0 ? ` · 모은 편지 <strong>${letters}통</strong>` : " · 편지 10통을 모으면 작은 참 선물도 와요!"}</span>`;
+      }
+      fill.style.width = pct + "%";
+      const box = document.getElementById("eggDolls");
+      let html = "";
+      unlockedDolls.forEach((d) => {
+        html += `<button type="button" class="doll-chip" data-doll="${d.id}" aria-label="${d.name}">${d.svg}<span>${d.emoji} ${d.name}</span></button>`;
+      });
+      unlockedCharms.forEach((c) => {
+        html += `<button type="button" class="doll-chip charm-chip" data-charm="${c.id}"><span class="charm-emoji">${c.emoji}</span><span>${c.name}</span></button>`;
+      });
+      box.innerHTML = html;
+      box.querySelectorAll("[data-doll]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const d = DOLLS.find((x) => x.id === btn.dataset.doll);
+          if (!d) return;
+          const svg = btn.querySelector("svg");
+          if (svg) { svg.classList.remove("wiggle"); void svg.offsetWidth; svg.classList.add("wiggle"); }
+          showBubble(btn, pickDollLine(d));
+        });
+      });
+      box.querySelectorAll("[data-charm]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const c = CHARMS.find((x) => x.id === btn.dataset.charm);
+          if (!c) return;
+          btn.classList.remove("wiggle"); void btn.offsetWidth; btn.classList.add("wiggle");
+          showBubble(btn, `${c.emoji} 반짝반짝 ${c.name}!`);
+        });
+      });
+    }
+
+    // ----- 꾸미기 모달 -----
+    function renderThemePicker() {
+      const box = document.getElementById("themePicker");
+      const decor = getDecor();
+      box.innerHTML = "";
+      THEMES.forEach((t) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "theme-swatch" + (decor.theme === t.id ? " active" : "");
+        b.dataset.theme = t.id;
+        b.innerHTML = `<span class="sw-dot sw-${t.id}"></span><span>${t.name}</span>`;
+        b.addEventListener("click", () => {
+          const d = getDecor();
+          d.theme = t.id;
+          saveDecor(d);
+          refreshDecorUI();
+          showToast(`배경 테마를 바꿨어요 · ${t.name} ✨`);
+        });
+        box.appendChild(b);
+      });
+    }
+    function renderStylePicker() {
+      const box = document.getElementById("stylePicker");
+      const decor = getDecor();
+      box.innerHTML = "";
+      SHELF_STYLES.forEach((s) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "style-btn" + (decor.style === s.id ? " active" : "");
+        b.dataset.style = s.id;
+        b.innerHTML = `<span class="style-bar shelf-board style-${s.id}"></span><span>${s.name}</span>`;
+        b.addEventListener("click", () => {
+          const d = getDecor();
+          d.style = s.id;
+          saveDecor(d);
+          refreshDecorUI();
+          showToast(`선반 스타일을 바꿨어요 · ${s.name} ✨`);
+        });
+        box.appendChild(b);
+      });
+    }
+    function renderPalettes() {
+      const sBox = document.getElementById("stickerPalette");
+      sBox.innerHTML = "";
+      STICKERS.forEach((s) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "palette-btn" + (decorSel && decorSel.type === "palette" && decorSel.itemId === s.id ? " selected" : "");
+        b.dataset.item = s.id;
+        b.innerHTML = `<span class="pal-visual">${s.emoji}</span><span>${s.name}</span>`;
+        b.addEventListener("click", () => togglePaletteItem(s.id));
+        sBox.appendChild(b);
+      });
+      const iBox = document.getElementById("itemPalette");
+      iBox.innerHTML = "";
+      const unlockedDolls = getUnlockedDolls();
+      const unlockedCharms = getUnlockedCharms();
+      if (unlockedDolls.length === 0 && unlockedCharms.length === 0) {
+        iBox.innerHTML = `<div class="palette-empty">🤫 숨겨진 친구가 있어요... 타임캡슐을 <strong>10개</strong> 만들면 귀여운 인형이 나타나요! (지금 ${homeStats.created}개)</div>`;
+        return;
+      }
+      unlockedDolls.forEach((d) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "palette-btn" + (decorSel && decorSel.type === "palette" && decorSel.itemId === d.id ? " selected" : "");
+        b.dataset.item = d.id;
+        b.innerHTML = `<span class="pal-visual">${d.svg}</span><span>${d.name}</span>`;
+        b.addEventListener("click", () => togglePaletteItem(d.id));
+        iBox.appendChild(b);
+      });
+      unlockedCharms.forEach((c) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "palette-btn" + (decorSel && decorSel.type === "palette" && decorSel.itemId === c.id ? " selected" : "");
+        b.dataset.item = c.id;
+        b.innerHTML = `<span class="pal-visual">${c.emoji}</span><span>${c.name}</span>`;
+        b.addEventListener("click", () => togglePaletteItem(c.id));
+        iBox.appendChild(b);
+      });
+    }
+    function togglePaletteItem(id) {
+      if (decorSel && decorSel.type === "palette" && decorSel.itemId === id) decorSel = null;
+      else decorSel = { type: "palette", itemId: id };
+      renderPalettes();
+      renderDecorShelf();
+      updateDecorHint();
+    }
+    function updateDecorHint() {
+      const el = document.getElementById("decorHint");
+      if (!el) return;
+      if (decorSel && decorSel.type === "palette") {
+        const it = getCatalogItem(decorSel.itemId);
+        el.textContent = `「${it ? it.name : ""}」 선택됨 · 놓을 칸을 탭하세요!`;
+      } else if (decorSel && decorSel.type === "move") {
+        el.textContent = "옮길 칸을 탭하세요! (같은 칸을 다시 누르면 빼요)";
+      } else {
+        el.textContent = "스티커를 고르고 칸을 눌러 놓아 보세요";
+      }
+    }
+    function decorSlotClick(idx) {
+      const decor = getDecor();
+      const current = decor.slots[idx];
+      if (decorSel && decorSel.type === "palette") {
+        decor.slots[idx] = decorSel.itemId;
+        saveDecor(decor);
+        decorSel = null;
+        refreshDecorUI();
+        showToast("선반에 놓았어요!");
+        return;
+      }
+      if (decorSel && decorSel.type === "move") {
+        const from = decorSel.from;
+        if (from === idx) {
+          decor.slots[from] = null;
+          saveDecor(decor);
+          decorSel = null;
+          refreshDecorUI();
+          showToast("선반에서 뺐어요!");
+          return;
+        }
+        const moving = decor.slots[from];
+        decor.slots[from] = decor.slots[idx];
+        decor.slots[idx] = moving;
+        saveDecor(decor);
+        decorSel = null;
+        refreshDecorUI();
+        showToast("자리를 옮겼어요! ✨");
+        return;
+      }
+      if (!current) {
+        showToast("먼저 위에서 스티커나 인형을 골라 보세요!");
+        return;
+      }
+      decorSel = { type: "move", from: idx };
+      refreshDecorUI();
+      showToast("옮길 칸을 탭하세요! (같은 칸을 한 번 더 누르면 빼요)");
+    }
+    function renderDecorShelf() {
+      const stage = document.getElementById("decorShelf");
+      if (!stage) return;
+      const decor = getDecor();
+      stage.className = "shelf-stage theme-" + decor.theme;
+      stage.innerHTML = shelfStageHtml(decor, "decor");
+      stage.querySelectorAll(".shelf-slot").forEach((slot) => {
+        const idx = Number(slot.dataset.slot);
+        slot.addEventListener("click", (ev) => {
+          if (ev.target && ev.target.classList && ev.target.classList.contains("slot-remove")) return;
+          decorSlotClick(idx);
+        });
+      });
+      stage.querySelectorAll(".slot-remove").forEach((rm) => {
+        rm.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const i = Number(rm.dataset.remove);
+          const d = getDecor();
+          d.slots[i] = null;
+          saveDecor(d);
+          decorSel = null;
+          refreshDecorUI();
+          showToast("선반에서 뺐어요!");
+        });
+      });
+    }
+    function refreshDecorUI() {
+      renderHomeShelf();
+      const modal = document.getElementById("decorModal");
+      if (modal && modal.classList.contains("show")) {
+        renderThemePicker();
+        renderStylePicker();
+        renderPalettes();
+        renderDecorShelf();
+        updateDecorHint();
+      }
+    }
+    function openDecorModal() {
+      decorSel = null;
+      renderThemePicker();
+      renderStylePicker();
+      renderPalettes();
+      renderDecorShelf();
+      updateDecorHint();
+      document.getElementById("decorModal").classList.add("show");
     }
 
     // ---------- 4. 화면 전환 & 그리기 ----------
@@ -1425,23 +2659,39 @@
       currentCode = null;
       currentCapsule = null;
       currentLetters = [];
+      currentGroupCode = null;
+      currentGroup = null;
+      lockedCapsule = null;
+      createForGroup = null;
       previewMode = false;
       readingKey = null;
       document.getElementById("homeView").style.display = "block";
       document.getElementById("capsuleView").style.display = "none";
+      document.getElementById("groupView").style.display = "none";
+      document.getElementById("lockedView").style.display = "none";
       if (!opts.keepUrl) clearUrlCode();
       loadHomeList();
+      loadGroupList();
     }
 
     function enterCapsule(cap, letters) {
+      if (cap.groupCode && !isMemberOfGroup(cap.groupCode)) {
+        showGroupLock(cap);
+        return;
+      }
       currentCode = cap.code;
       currentCapsule = cap;
       currentLetters = letters || [];
+      currentGroupCode = null;
+      currentGroup = null;
+      lockedCapsule = null;
       previewMode = false;
       readingKey = null;
       document.getElementById("previewToggleBtn").textContent = "미리보기";
       document.getElementById("previewToggleBtn").disabled = false;
       document.getElementById("homeView").style.display = "none";
+      document.getElementById("groupView").style.display = "none";
+      document.getElementById("lockedView").style.display = "none";
       document.getElementById("capsuleView").style.display = "block";
       renderCapsule();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1456,6 +2706,7 @@
       if (codes.length === 0) {
         totalEl.textContent = "0개";
         box.innerHTML = `<div class="empty-state">아직 만든·방문한 타임캡슐이 없어요.<br>위 버튼을 눌러 첫 캡슐을 만들어 보세요! 🔒</div>`;
+        applyHomeStats(0, 0, true);
         return;
       }
       totalEl.textContent = `${codes.length}개`;
@@ -1473,6 +2724,7 @@
       const missing = results.filter((r) => r.missing).map((r) => r.code);
       if (missing.length) {
         saveMyCodes(getMyCodes().filter((c) => !missing.includes(c)));
+        saveMyCreated(getMyCreated().filter((c) => !missing.includes(c)));
       }
       const valid = results
         .filter((r) => r.capsule)
@@ -1481,7 +2733,21 @@
       totalEl.textContent = `${valid.length}개`;
       if (valid.length === 0 && errored.length === 0) {
         box.innerHTML = `<div class="empty-state">아직 만든·방문한 타임캡슐이 없어요.<br>위 버튼을 눌러 첫 캡슐을 만들어 보세요! 🔒</div>`;
+        applyHomeStats(0, 0, true);
         return;
+      }
+      const createdSet = new Set(getMyCreated());
+      let createdCount = 0;
+      let letterSum = 0;
+      valid.forEach((it) => {
+        letterSum += it.letterCount || 0;
+        if (createdSet.has(it.capsule.code)) createdCount++;
+      });
+      if (errored.length === 0) {
+        applyHomeStats(createdCount, letterSum, true);
+      } else {
+        renderHomeShelf();
+        renderEggs();
       }
       const list = document.createElement("div");
       list.className = "cap-list";
@@ -1491,12 +2757,14 @@
         const isOpen = diff <= 0;
         const dDay = isOpen ? "열림!" : `D-${Math.ceil(diff / 86400000)}`;
         const lockIcon = cap.pin ? " · 🔐" : "";
+        const groupPrefix = cap.groupCode ? "👥 그룹 · " : "";
+        const groupLockNote = cap.groupCode && !isMemberOfGroup(cap.groupCode) ? " · 🔒 그룹 멤버만" : "";
         const btn = document.createElement("button");
         btn.className = "cap-item";
         btn.innerHTML = `
           <div>
             <div class="cap-item-title">${escapeHtml(cap.title)}${lockIcon}</div>
-            <div class="cap-item-meta">${escapeHtml(cap.owner || "익명")} · 편지 ${it.letterCount}통 · 코드 ${escapeHtml(cap.code)}</div>
+            <div class="cap-item-meta">${groupPrefix}${escapeHtml(cap.owner || "익명")} · 편지 ${it.letterCount}통 · 코드 ${escapeHtml(cap.code)}${groupLockNote}</div>
           </div>
           <span class="cap-badge ${isOpen ? "open" : ""}">${dDay}</span>
         `;
@@ -1527,12 +2795,17 @@
         return;
       }
       try {
-        const [cap, letters] = await Promise.all([dbGetCapsule(code), dbGetLetters(code)]);
+        const cap = await dbGetCapsule(code);
         if (!cap) {
           showToast(`코드 ${code}의 타임캡슐을 찾을 수 없어요.`);
           if (opts.fromUrl) clearUrlCode();
           return;
         }
+        if (cap.groupCode && !isMemberOfGroup(cap.groupCode)) {
+          showGroupLock(cap);
+          return;
+        }
+        const letters = await dbGetLetters(code);
         addMyCode(code);
         enterCapsule(cap, letters);
       } catch (e) {
@@ -1624,11 +2897,18 @@
     function renderCapsule() {
       const cap = currentCapsule;
       if (!cap) { showHome(); return; }
+      const isGroupCap = !!cap.groupCode;
+      const inMyGroup = isGroupCap && isMemberOfGroup(cap.groupCode);
       document.getElementById("capsuleTitle").textContent = cap.title;
       document.getElementById("capCodeText").textContent = `코드: ${cap.code}`;
       document.getElementById("capPinBadge").style.display = cap.pin ? "inline-flex" : "none";
+      document.getElementById("capGroupBadge").style.display = isGroupCap ? "inline-flex" : "none";
+      document.getElementById("backHomeBtn").textContent = inMyGroup ? "← 그룹으로" : "← 처음으로";
+      document.getElementById("shareLabel").textContent = isGroupCap
+        ? "👥 그룹 친구 초대 링크 (누르면 복사돼요 · 그룹에 들어오면 이 캡슐을 볼 수 있어요)"
+        : "🔗 친구 초대 링크 (누르면 복사돼요)";
       const linkInput = document.getElementById("shareLinkInput");
-      linkInput.value = shareUrl(cap.code);
+      linkInput.value = isGroupCap ? groupInviteUrl(cap.groupCode) : shareUrl(cap.code);
       renderCountdown();
 
       const letters = currentLetters;
@@ -1737,7 +3017,7 @@
           showToast("온라인에서 캡슐을 불러오지 못해 백업을 만들지 못했어요.");
           return;
         }
-        downloadJson({ version: 3, exportedAt: new Date().toISOString(), capsules }, "secret-time-capsule-backup.json");
+        downloadJson({ version: 4, exportedAt: new Date().toISOString(), capsules }, "secret-time-capsule-backup.json");
         showToast(`캡슐 ${capsules.length}개를 백업 파일로 저장했어요!`);
       });
     });
@@ -1745,7 +3025,7 @@
     document.getElementById("exportOneBtn").addEventListener("click", () => {
       if (!currentCapsule) return;
       downloadJson(
-        { version: 3, exportedAt: new Date().toISOString(), capsules: [{ capsule: currentCapsule, letters: currentLetters }] },
+        { version: 4, exportedAt: new Date().toISOString(), capsules: [{ capsule: currentCapsule, letters: currentLetters }] },
         `capsule-${currentCapsule.code}.json`
       );
       showToast(`${currentCapsule.code} 백업 파일을 저장했어요!`);
@@ -1774,16 +3054,19 @@
           const code = normalizeCode(c.code);
           if (!/^[A-Z0-9]{6}$/.test(code)) continue;
           const rawDate = String(c.openDate || "");
+          const rawGroup = normalizeGroupCode(c.groupCode);
           const cap = {
             code,
             title: String(c.title || "이름 없는 타임캡슐").slice(0, 24),
             owner: String(c.owner || "익명").slice(0, 16),
             openDate: /^\d{4}-\d{2}-\d{2}$/.test(rawDate) ? rawDate : "2027-01-12",
             pin: /^\d{4}$/.test(String(c.pin || "")) ? String(c.pin) : "",
+            groupCode: /^[A-Z0-9]{6}$/.test(rawGroup) ? rawGroup : "",
             createdAt: Number(c.createdAt) || Date.now()
           };
           try {
             await dbCreateCapsule(cap);
+            if (cap.groupCode) { try { await dbAddGroupCapsule(cap.groupCode, code); } catch (e3) {} }
             const letters = Array.isArray(entry.letters) ? entry.letters : [];
             let idx = 0;
             for (const l of letters) {
@@ -1802,6 +3085,7 @@
               await api("PUT", `/letters/${code}/${pid}.json`, letter);
             }
             addMyCode(code);
+            addMyCreated(code);
             added++;
           } catch (err) {
             failed++;
@@ -1829,13 +3113,28 @@
     document.getElementById("closeGuideBtn").addEventListener("click", () => document.getElementById("guideModal").classList.remove("show"));
     document.getElementById("homeRefreshBtn").addEventListener("click", () => { loadHomeList(); });
 
-    document.getElementById("openCreateBtn").addEventListener("click", () => {
+    function setupCreateModal(groupMode) {
+      const modalTitle = document.getElementById("createModalTitle");
+      const note = document.getElementById("createGroupNote");
       document.getElementById("newCapTitle").value = "";
-      document.getElementById("newCapOwner").value = "";
       document.getElementById("newCapDate").value = "2027-01-12";
       document.getElementById("newCapPin").value = "";
+      if (groupMode && currentGroup) {
+        createForGroup = currentGroup.code;
+        modalTitle.textContent = "👥 그룹 타임캡슐 만들기";
+        note.style.display = "block";
+        note.innerHTML = `<strong>「${escapeHtml(currentGroup.name)}」</strong> 그룹 친구들만 볼 수 있는 타임캡슐이에요.`;
+        document.getElementById("newCapOwner").value = (getMyGroups()[currentGroup.code] || {}).myName || getLastNick();
+      } else {
+        createForGroup = null;
+        modalTitle.textContent = "🔒 내 타임캡슐 만들기";
+        note.style.display = "none";
+        note.textContent = "";
+        document.getElementById("newCapOwner").value = getLastNick();
+      }
       document.getElementById("createModal").classList.add("show");
-    });
+    }
+    document.getElementById("openCreateBtn").addEventListener("click", () => setupCreateModal(false));
     document.getElementById("closeCreateBtn").addEventListener("click", () => document.getElementById("createModal").classList.remove("show"));
     document.getElementById("confirmCreateBtn").addEventListener("click", async () => {
       const title = document.getElementById("newCapTitle").value.trim();
@@ -1844,13 +3143,17 @@
       const pin = document.getElementById("newCapPin").value.trim();
       if (!title) { showToast("캡슐 이름을 적어 주세요!"); return; }
       if (pin && !/^\d{4}$/.test(pin)) { showToast("비밀번호는 숫자 4자리로 적어 주세요!"); return; }
+      const groupCode = createForGroup;
       const btn = document.getElementById("confirmCreateBtn");
       await withBusy(btn, "만드는 중…", async () => {
         try {
           const code = await createUniqueCode();
-          const cap = { code, title, owner, openDate, pin: pin || "", createdAt: Date.now() };
+          const cap = { code, title, owner, openDate, pin: pin || "", groupCode: groupCode || "", createdAt: Date.now() };
           await dbCreateCapsule(cap);
+          if (groupCode) await dbAddGroupCapsule(groupCode, code);
           addMyCode(code);
+          addMyCreated(code);
+          saveLastNick(owner);
           document.getElementById("createModal").classList.remove("show");
           showToast(`캡슐 완성! 코드: ${cap.code}`);
           enterCapsule(cap, []);
@@ -1897,7 +3200,13 @@
       });
     });
 
-    document.getElementById("backHomeBtn").addEventListener("click", () => showHome());
+    document.getElementById("backHomeBtn").addEventListener("click", () => {
+      if (currentCapsule && currentCapsule.groupCode && isMemberOfGroup(currentCapsule.groupCode)) {
+        enterGroup(currentCapsule.groupCode);
+      } else {
+        showHome();
+      }
+    });
     document.getElementById("jarWrap").addEventListener("click", () => {
       if (!currentCode) return;
       const jar = document.getElementById("jarWrap");
@@ -1919,11 +3228,14 @@
       }
       btn.addEventListener("click", async () => {
         if (!currentCode || !currentCapsule) return;
-        const url = shareUrl(currentCode);
+        const isGroupCap = !!currentCapsule.groupCode;
+        const url = currentShareUrl();
         try {
           await navigator.share({
-            title: `비밀의 타임캡슐 · ${currentCapsule.title}`,
-            text: `「${currentCapsule.title}」 타임캡슐에 초대해요! 링크를 누르면 바로 들어와요 💌`,
+            title: isGroupCap ? "비밀의 타임캡슐 · 친구 그룹 초대" : `비밀의 타임캡슐 · ${currentCapsule.title}`,
+            text: isGroupCap
+              ? `「${currentCapsule.title}」 타임캡슐이 있는 친구 그룹에 초대해요! 링크를 누르면 그룹에 들어와요 👥`
+              : `「${currentCapsule.title}」 타임캡슐에 초대해요! 링크를 누르면 바로 들어와요 💌`,
             url
           });
         } catch (e) {
@@ -2086,8 +3398,9 @@
       const code = currentCode;
       await withBusy(btn, "삭제 중…", async () => {
         try {
-          await dbDeleteCapsule(code);
+          await dbDeleteCapsule(code, currentCapsule && currentCapsule.groupCode ? currentCapsule.groupCode : "");
           removeMyCode(code);
+          removeMyCreated(code);
           hideDeleteConfirm();
           document.getElementById("settingsModal").classList.remove("show");
           showToast("타임캡슐을 삭제했어요.");
@@ -2096,6 +3409,429 @@
           showToast(errMsg(e));
         }
       });
+    });
+
+    // ---------- 6-5. 친구 그룹 화면 & 잠금 화면 ----------
+    function showGroupScreen() {
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("capsuleView").style.display = "none";
+      document.getElementById("lockedView").style.display = "none";
+      document.getElementById("groupView").style.display = "block";
+      try {
+        const url = new URL(location.href);
+        url.search = "?group=" + encodeURIComponent(currentGroupCode);
+        history.replaceState(null, "", url.toString());
+      } catch (e) {}
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderGroupView() {
+      const g = currentGroup;
+      if (!g) return;
+      const mine = getMyGroups()[g.code] || {};
+      document.getElementById("groupTitle").textContent = g.name;
+      document.getElementById("groupCodeText").textContent = `그룹 코드: ${g.code}`;
+      document.getElementById("groupShareLinkInput").value = groupInviteUrl(g.code);
+      const members = Object.entries(g.members || {})
+        .map(([id, m]) => ({ id, name: (m && m.name) || "친구", joinedAt: Number(m && m.joinedAt) || 0 }))
+        .sort((a, b) => a.joinedAt - b.joinedAt);
+      document.getElementById("groupMemberCount").textContent = `👥 멤버 ${members.length}명`;
+      document.getElementById("groupMyNameText").textContent = mine.myName ? `내 닉네임: ${mine.myName}` : "";
+      const ml = document.getElementById("memberList");
+      if (members.length === 0) {
+        ml.innerHTML = `<div class="empty-state" style="padding:8px;">아직 멤버가 없어요.</div>`;
+      } else {
+        ml.innerHTML = members.map((m, i) => {
+          const isMe = mine.memberId && m.id === mine.memberId;
+          return `<span class="member-chip">${i === 0 ? "👑 " : ""}${escapeHtml(m.name)}${isMe ? `<span class="me-tag">나</span>` : ""}</span>`;
+        }).join("");
+      }
+      document.getElementById("leaveGroupConfirm").style.display = "none";
+    }
+
+    async function enterGroup(rawCode) {
+      const code = normalizeGroupCode(rawCode);
+      if (!/^[A-Z0-9]{6}$/.test(code)) { showToast("6자리 그룹 코드를 확인해 주세요!"); return; }
+      if (!isMemberOfGroup(code)) { openJoinGroupModal(code); return; }
+      try {
+        const group = await dbGetGroup(code);
+        if (!group) {
+          removeMyGroup(code);
+          showToast("이 그룹은 삭제되었거나 찾을 수 없어요.");
+          showHome();
+          return;
+        }
+        currentGroupCode = code;
+        currentGroup = group;
+        currentCode = null;
+        currentCapsule = null;
+        currentLetters = [];
+        lockedCapsule = null;
+        createForGroup = null;
+        showGroupScreen();
+        renderGroupView();
+        loadGroupCapsules();
+      } catch (e) {
+        showToast(errMsg(e));
+      }
+    }
+
+    async function loadGroupCapsules() {
+      if (!currentGroupCode) return;
+      const seq = ++groupLoadSeq;
+      const code = currentGroupCode;
+      const box = document.getElementById("groupCapsuleList");
+      const totalEl = document.getElementById("groupCapTotalText");
+      box.innerHTML = `<div class="empty-state">그룹 타임캡슐을 불러오는 중…</div>`;
+      try {
+        const codes = await dbGetGroupCapsuleCodes(code);
+        if (seq !== groupLoadSeq) return;
+        if (codes.length === 0) {
+          totalEl.textContent = "0개";
+          box.innerHTML = `<div class="empty-state">아직 그룹 타임캡슐이 없어요.<br>「그룹 타임캡슐 만들기」로 첫 캡슐을 만들어 보세요! 🔒</div>`;
+          return;
+        }
+        const results = await Promise.all(codes.map(async (c) => {
+          try {
+            const [cap, letters] = await Promise.all([dbGetCapsule(c), dbGetLetters(c)]);
+            if (!cap) return { code: c, missing: true };
+            return { code: c, capsule: cap, letterCount: letters.length };
+          } catch (e) { return { code: c, error: e }; }
+        }));
+        if (seq !== groupLoadSeq) return;
+        const missing = results.filter((r) => r.missing).map((r) => r.code);
+        missing.forEach((c) => { dbRemoveGroupCapsule(code, c); });
+        const valid = results.filter((r) => r.capsule).sort((a, b) => (b.capsule.createdAt || 0) - (a.capsule.createdAt || 0));
+        const errored = results.filter((r) => r.error);
+        totalEl.textContent = `${valid.length}개`;
+        if (valid.length === 0 && errored.length === 0) {
+          box.innerHTML = `<div class="empty-state">아직 그룹 타임캡슐이 없어요.<br>「그룹 타임캡슐 만들기」로 첫 캡슐을 만들어 보세요! 🔒</div>`;
+          return;
+        }
+        const list = document.createElement("div");
+        list.className = "cap-list";
+        valid.forEach((it) => {
+          const cap = it.capsule;
+          const diff = getOpenTimestamp(cap.openDate) - Date.now();
+          const isOpen = diff <= 0;
+          const dDay = isOpen ? "열림!" : `D-${Math.ceil(diff / 86400000)}`;
+          const btn = document.createElement("button");
+          btn.className = "cap-item";
+          btn.innerHTML = `
+            <div>
+              <div class="cap-item-title">${escapeHtml(cap.title)}${cap.pin ? " · 🔐" : ""}</div>
+              <div class="cap-item-meta">👥 ${escapeHtml(cap.owner || "익명")} · 편지 ${it.letterCount}통 · 코드 ${escapeHtml(cap.code)}</div>
+            </div>
+            <span class="cap-badge ${isOpen ? "open" : ""}">${dDay}</span>
+          `;
+          btn.addEventListener("click", () => openCapsuleByCode(cap.code));
+          list.appendChild(btn);
+        });
+        errored.forEach((it) => {
+          const div = document.createElement("div");
+          div.className = "cap-item err";
+          div.innerHTML = `
+            <div>
+              <div class="cap-item-title">불러오지 못한 캡슐 · 코드 ${escapeHtml(it.code)}</div>
+              <div class="cap-item-meta">${escapeHtml(errMsg(it.error))}</div>
+            </div>
+            <span class="cap-badge err">오류</span>
+          `;
+          list.appendChild(div);
+        });
+        box.innerHTML = "";
+        box.appendChild(list);
+      } catch (e) {
+        if (seq !== groupLoadSeq) return;
+        totalEl.textContent = "0개";
+        box.innerHTML = `<div class="empty-state">${escapeHtml(errMsg(e))}</div>`;
+      }
+    }
+
+    async function loadGroupList() {
+      const box = document.getElementById("groupList");
+      const mine = getMyGroups();
+      const codes = Object.keys(mine);
+      if (codes.length === 0) {
+        box.innerHTML = `<div class="empty-state">아직 들어간 친구 그룹이 없어요.<br>새 그룹을 만들거나 친구에게 받은 그룹 코드로 들어가 보세요! 👥</div>`;
+        return;
+      }
+      box.innerHTML = `<div class="empty-state">친구 그룹을 불러오는 중…</div>`;
+      const results = await Promise.all(codes.map(async (code) => {
+        try {
+          const g = await dbGetGroup(code);
+          if (!g) return { code, missing: true };
+          return { code, group: g };
+        } catch (e) { return { code, error: e }; }
+      }));
+      const missing = results.filter((r) => r.missing).map((r) => r.code);
+      if (missing.length) {
+        const all = getMyGroups();
+        missing.forEach((c) => delete all[c]);
+        saveMyGroups(all);
+      }
+      const valid = results.filter((r) => r.group);
+      const errored = results.filter((r) => r.error);
+      if (valid.length === 0 && errored.length === 0) {
+        box.innerHTML = `<div class="empty-state">아직 들어간 친구 그룹이 없어요.<br>새 그룹을 만들거나 친구에게 받은 그룹 코드로 들어가 보세요! 👥</div>`;
+        return;
+      }
+      box.innerHTML = "";
+      valid.forEach((it) => {
+        const g = it.group;
+        const memCount = Object.keys(g.members || {}).length;
+        const b = document.createElement("button");
+        b.className = "group-card";
+        b.innerHTML = `
+          <div>
+            <div class="cap-item-title">👥 ${escapeHtml(g.name)}</div>
+            <div class="cap-item-meta">멤버 ${memCount}명 · 그룹 코드 ${escapeHtml(g.code)} · 내 닉네임 ${escapeHtml((mine[g.code] && mine[g.code].myName) || "")}</div>
+          </div>
+          <span class="cap-badge">들어가기 →</span>
+        `;
+        b.addEventListener("click", () => enterGroup(g.code));
+        box.appendChild(b);
+      });
+      errored.forEach((it) => {
+        const div = document.createElement("div");
+        div.className = "cap-item err";
+        div.innerHTML = `
+          <div>
+            <div class="cap-item-title">불러오지 못한 그룹 · 코드 ${escapeHtml(it.code)}</div>
+            <div class="cap-item-meta">${escapeHtml(errMsg(it.error))}</div>
+          </div>
+          <span class="cap-badge err">오류</span>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+    async function joinGroupOnServer(code, pin, nick) {
+      const group = await dbGetGroup(code);
+      if (!group) { showToast(`그룹 코드 ${code}를 찾을 수 없어요.`); return null; }
+      if (group.pin && pin !== group.pin) { showToast("그룹 비밀번호가 맞지 않아요!"); return null; }
+      const mine = getMyGroups()[code];
+      const memberId = mine && mine.memberId ? mine.memberId : makeMemberId();
+      const joinedAt = mine && mine.joinedAt ? mine.joinedAt : Date.now();
+      await dbJoinGroup(code, memberId, nick);
+      addMyGroup({ code, name: group.name, memberId, myName: nick, joinedAt });
+      return group;
+    }
+
+    function openJoinGroupModal(prefillCode) {
+      const code = normalizeGroupCode(prefillCode || "");
+      document.getElementById("joinGroupCode").value = code;
+      document.getElementById("joinGroupPin").value = "";
+      document.getElementById("joinGroupNick").value = getLastNick();
+      const hint = document.getElementById("joinGroupHint");
+      hint.textContent = "친구에게 받은 그룹 코드와 비밀번호를 입력하면 그룹에 들어갈 수 있어요.";
+      document.getElementById("joinGroupModal").classList.add("show");
+      if (/^[A-Z0-9]{6}$/.test(code)) {
+        hint.textContent = "그룹 정보를 확인하는 중…";
+        dbGetGroup(code).then((g) => {
+          if (document.getElementById("joinGroupCode").value !== code) return;
+          if (g) hint.innerHTML = `「<strong>${escapeHtml(g.name)}</strong>」 그룹에 초대받았어요! (멤버 ${Object.keys(g.members || {}).length}명)<br>그룹 비밀번호와 내 닉네임을 입력해 주세요.`;
+          else hint.textContent = `그룹 코드 ${code}를 찾을 수 없어요. 코드를 다시 확인해 주세요.`;
+        }).catch(() => {
+          hint.textContent = "친구에게 받은 그룹 코드와 비밀번호를 입력하면 그룹에 들어갈 수 있어요.";
+        });
+      }
+    }
+
+    function showGroupLock(cap) {
+      lockedCapsule = cap;
+      currentCode = null;
+      currentCapsule = null;
+      currentGroupCode = null;
+      currentGroup = null;
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("capsuleView").style.display = "none";
+      document.getElementById("groupView").style.display = "none";
+      document.getElementById("lockedView").style.display = "block";
+      document.getElementById("lockGroupCode").value = cap.groupCode || "";
+      document.getElementById("lockGroupPin").value = "";
+      document.getElementById("lockNickname").value = getLastNick();
+      document.getElementById("lockCapsuleInfo").textContent = `🔒 「${cap.title}」 캡슐`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      dbGetGroup(cap.groupCode).then((g) => {
+        if (!lockedCapsule || lockedCapsule.code !== cap.code) return;
+        if (g) document.getElementById("lockCapsuleInfo").textContent = `🔒 「${cap.title}」 · 그룹 「${g.name}」`;
+        else document.getElementById("lockCapsuleInfo").textContent = `🔒 「${cap.title}」 · 그룹 정보를 찾을 수 없어요`;
+      }).catch(() => {});
+    }
+
+    document.getElementById("backFromLockBtn").addEventListener("click", () => showHome());
+    document.getElementById("lockJoinBtn").addEventListener("click", async () => {
+      if (!lockedCapsule || !lockedCapsule.groupCode) return;
+      const code = normalizeGroupCode(lockedCapsule.groupCode);
+      const pin = document.getElementById("lockGroupPin").value.trim();
+      const nick = document.getElementById("lockNickname").value.trim();
+      if (!/^\d{4}$/.test(pin)) { showToast("그룹 비밀번호 4자리를 입력해 주세요!"); return; }
+      if (!nick) { showToast("내 닉네임을 적어 주세요!"); return; }
+      const capCode = lockedCapsule.code;
+      const btn = document.getElementById("lockJoinBtn");
+      await withBusy(btn, "들어가는 중…", async () => {
+        try {
+          const joined = await joinGroupOnServer(code, pin, nick);
+          if (!joined) return;
+          saveLastNick(nick);
+          showToast(`「${joined.name}」 그룹에 들어왔어요! 👥`);
+          await openCapsuleByCode(capCode);
+        } catch (e) {
+          showToast(errMsg(e));
+        }
+      });
+    });
+
+    document.getElementById("openCreateGroupBtn").addEventListener("click", () => {
+      document.getElementById("newGroupName").value = "";
+      document.getElementById("newGroupPin").value = "";
+      document.getElementById("newGroupNick").value = getLastNick();
+      document.getElementById("createGroupModal").classList.add("show");
+    });
+    document.getElementById("closeCreateGroupBtn").addEventListener("click", () => {
+      document.getElementById("createGroupModal").classList.remove("show");
+    });
+    document.getElementById("confirmCreateGroupBtn").addEventListener("click", async () => {
+      const name = document.getElementById("newGroupName").value.trim();
+      const pin = document.getElementById("newGroupPin").value.trim();
+      const nick = document.getElementById("newGroupNick").value.trim();
+      if (!name) { showToast("그룹 이름을 적어 주세요!"); return; }
+      if (!/^\d{4}$/.test(pin)) { showToast("그룹 비밀번호는 숫자 4자리로 적어 주세요!"); return; }
+      if (!nick) { showToast("내 닉네임을 적어 주세요!"); return; }
+      const btn = document.getElementById("confirmCreateGroupBtn");
+      await withBusy(btn, "만드는 중…", async () => {
+        try {
+          const code = await createUniqueGroupCode();
+          const memberId = makeMemberId();
+          const now = Date.now();
+          const members = {};
+          members[memberId] = { name: nick, joinedAt: now };
+          await dbCreateGroup({ code, name, pin, members, createdAt: now });
+          addMyGroup({ code, name, memberId, myName: nick, joinedAt: now });
+          saveLastNick(nick);
+          document.getElementById("createGroupModal").classList.remove("show");
+          showToast(`그룹 완성! 그룹 코드: ${code}`);
+          await enterGroup(code);
+        } catch (e) {
+          showToast(errMsg(e));
+        }
+      });
+    });
+
+    document.getElementById("openJoinGroupBtn").addEventListener("click", () => openJoinGroupModal(""));
+    document.getElementById("closeJoinGroupBtn").addEventListener("click", () => {
+      document.getElementById("joinGroupModal").classList.remove("show");
+      clearUrlCode();
+    });
+    document.getElementById("confirmJoinGroupBtn").addEventListener("click", async () => {
+      const code = normalizeGroupCode(document.getElementById("joinGroupCode").value);
+      const pin = document.getElementById("joinGroupPin").value.trim();
+      const nick = document.getElementById("joinGroupNick").value.trim();
+      if (!/^[A-Z0-9]{6}$/.test(code)) { showToast("6자리 그룹 코드를 입력해 주세요!"); return; }
+      if (!/^\d{4}$/.test(pin)) { showToast("그룹 비밀번호 4자리를 입력해 주세요!"); return; }
+      if (!nick) { showToast("내 닉네임을 적어 주세요!"); return; }
+      const btn = document.getElementById("confirmJoinGroupBtn");
+      await withBusy(btn, "들어가는 중…", async () => {
+        try {
+          const g = await joinGroupOnServer(code, pin, nick);
+          if (!g) return;
+          saveLastNick(nick);
+          document.getElementById("joinGroupModal").classList.remove("show");
+          showToast(`「${g.name}」 그룹에 들어왔어요! 👥`);
+          await enterGroup(code);
+        } catch (e) {
+          showToast(errMsg(e));
+        }
+      });
+    });
+
+    document.getElementById("backFromGroupBtn").addEventListener("click", () => showHome());
+    document.getElementById("openGroupCreateBtn").addEventListener("click", () => {
+      if (!currentGroup) return;
+      setupCreateModal(true);
+    });
+    document.getElementById("groupRefreshBtn").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      if (!currentGroupCode) return;
+      await withBusy(btn, "새로고침 중…", async () => {
+        try {
+          const g = await dbGetGroup(currentGroupCode);
+          if (!g) {
+            removeMyGroup(currentGroupCode);
+            showToast("이 그룹은 삭제되었거나 찾을 수 없어요.");
+            showHome();
+            return;
+          }
+          currentGroup = g;
+          renderGroupView();
+          await loadGroupCapsules();
+          showToast("그룹을 새로고침했어요! ✨");
+        } catch (err) {
+          showToast(errMsg(err));
+        }
+      });
+    });
+
+    const groupShareInput = document.getElementById("groupShareLinkInput");
+    groupShareInput.addEventListener("focus", () => groupShareInput.select());
+    groupShareInput.addEventListener("click", () => { groupShareInput.select(); copyGroupLink(); });
+    document.getElementById("copyGroupLinkBtn").addEventListener("click", () => copyGroupLink());
+    async function copyGroupLink() {
+      if (!currentGroupCode) return;
+      const ok = await copyToClipboard(groupInviteUrl(currentGroupCode));
+      showToast(ok
+        ? "그룹 초대 링크를 복사했어요! 친구에게 보내 보세요 👥"
+        : "복사가 안 됐어요. 링크를 길게 눌러 직접 복사해 주세요.");
+    }
+    (function initGroupShareSupport() {
+      const btn = document.getElementById("shareGroupLinkBtn");
+      if (typeof navigator.share !== "function") {
+        btn.style.display = "none";
+        return;
+      }
+      btn.addEventListener("click", async () => {
+        if (!currentGroupCode || !currentGroup) return;
+        try {
+          await navigator.share({
+            title: `비밀의 타임캡슐 · ${currentGroup.name} 그룹 초대`,
+            text: `「${currentGroup.name}」 친구 그룹에 초대해요! 링크를 누르면 그룹에 들어와요 👥`,
+            url: groupInviteUrl(currentGroupCode)
+          });
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+          copyGroupLink();
+        }
+      });
+    })();
+    document.getElementById("leaveGroupBtn").addEventListener("click", () => {
+      document.getElementById("leaveGroupConfirm").style.display = "block";
+    });
+    document.getElementById("cancelLeaveGroupBtn").addEventListener("click", () => {
+      document.getElementById("leaveGroupConfirm").style.display = "none";
+    });
+    document.getElementById("confirmLeaveGroupBtn").addEventListener("click", () => {
+      if (!currentGroupCode) return;
+      removeMyGroup(currentGroupCode);
+      showToast("이 기기에서 그룹에서 나왔어요. (그룹 데이터는 그대로 남아 있어요)");
+      showHome();
+    });
+
+    // ---------- 6-6. 보관함 꾸미기 이벤트 ----------
+    document.getElementById("openDecorBtn").addEventListener("click", openDecorModal);
+    document.getElementById("closeDecorBtn").addEventListener("click", () => {
+      document.getElementById("decorModal").classList.remove("show");
+      decorSel = null;
+      renderHomeShelf();
+      showToast("보관함을 꾸몄어요! ✨");
+    });
+    document.getElementById("clearDecorBtn").addEventListener("click", () => {
+      const d = getDecor();
+      d.slots = new Array(DECOR_SLOT_COUNT).fill(null);
+      saveDecor(d);
+      decorSel = null;
+      refreshDecorUI();
+      showToast("선반을 깨끗이 비웠어요!");
     });
 
     // ---------- 7. 시작 ----------
@@ -2110,14 +3846,26 @@
     async function initApp() {
       setConn("checking");
       renderSnow();
+      renderHomeShelf();
+      renderEggs();
       const params = new URLSearchParams(location.search);
       const urlCode = normalizeCode(params.get("code"));
-      await Promise.all([pingDb(), loadHomeList()]);
+      const rawGroup = params.get("group");
+      const urlGroup = normalizeGroupCode(rawGroup);
+      await Promise.all([pingDb(), loadHomeList(), loadGroupList()]);
       if (urlCode) {
         if (/^[A-Z0-9]{6}$/.test(urlCode)) {
           await openCapsuleByCode(urlCode, { fromUrl: true });
         } else {
           showToast("초대 링크의 코드가 올바르지 않아요.");
+          clearUrlCode();
+        }
+      } else if (rawGroup !== null && rawGroup !== "") {
+        if (/^[A-Z0-9]{6}$/.test(urlGroup)) {
+          if (isMemberOfGroup(urlGroup)) await enterGroup(urlGroup);
+          else openJoinGroupModal(urlGroup);
+        } else {
+          showToast("초대 링크의 그룹 코드가 올바르지 않아요.");
           clearUrlCode();
         }
       }
